@@ -1,0 +1,500 @@
+/*
+  Localizable.strings
+  StringLocalization
+*/
+
+"game.menu.force_close" = "Đóng chương trình";
+"game.menu.confirm.force_close" = "Bạn có chắc muốn bắt buộc thoát?";
+"game.menu.log_output" = "Nhật ký ra ";
+"game.menu.custom_controls" = "Tùy chỉnh điều khiển";
+
+"game.note.airplay" = "Minecraft đang được hiển thị trên màn hình AirPlay";
+
+"game.title.exit_code" = "Trò chơi thoát với mã %d";
+
+// The play button
+"Play" = "Chơi";
+
+// Version categories
+"Installed" = "Đã cài đặt";
+"Snapshot" = "Snapshot";
+"Releases" = "Các bản phát hành";
+"Old-beta" = "Bản Beta cũ";
+"Old-alpha" = "Bản Alpha cũ";
+
+// Custom controls
+"Copy" = "Sao chép";
+"Edit" = "Chỉnh sửa";
+"Move" = "Di chuyển";
+"Remove" = "Loại bỏ";
+"Resize" = "Thay đổi kích thước";
+
+"custom_controls.button_edit.name" = "Tên";
+"custom_controls.button_edit.size" = "Kích thước";
+"custom_controls.button_edit.mapping" = "Sơ đồ phím";
+"custom_controls.button_edit.orientation" = "Hướng";
+"custom_controls.button_edit.toggleable" = "Chuyển đổi";
+"custom_controls.button_edit.mouse_pass" = "Di chuột qua phím";
+"custom_controls.button_edit.swipeable" = "Có thể vuốt";
+"custom_controls.button_edit.bg_color" = "Màu nền";
+"custom_controls.button_edit.stroke_width" = "Độ rộng viền phím (%)";
+"custom_controls.button_edit.stroke_color" = "Màu viền phím";
+"custom_controls.button_edit.corner_radius" = "Bán kính góc";
+"custom_controls.button_edit.opacity" = "Độ trong suốt (%)";
+
+"custom_controls.button_menu.add_subbutton" = "Thêm phím phụ";
+"custom_controls.control_menu.discard_changes" = "Hủy bỏ thay đổi";
+"custom_controls.control_menu.exit" = "Thoát";
+"custom_controls.control_menu.exit.warn" = "Bạn sẽ thoát mà không lưu thay đổi.";
+"custom_controls.control_menu.save" = "Lưu";
+"custom_controls.control_menu.save.error.default" = "Tên điều khiển không thể là \"default\" vì nó sẽ bị ghi đè.";
+"custom_controls.control_menu.save.error.json" = "Lỗi JSON";
+"custom_controls.control_menu.save.error.write" = "Lỗi lưu tệp";
+"custom_controls.control_menu.load" = "Tải";
+"custom_controls.control_menu.make_default" = "Đặt làm mặc định";
+"custom_controls.control_menu.safe_area" = "Vùng an toàn";
+"custom_controls.control_menu.add_button" = "Thêm nút";
+"custom_controls.control_menu.add_drawer" = "Thêm ngăn kéo phím";
+"custom_controls.error.incompatible" = "Phiên bản điều khiển (code %d) không tương thích với bản launcher này.";
+"custom_controls.hint" = "Nhấn giữ trên màn hình để hiện thêm tùy chọn";
+
+"init.migrateDir" = "Đường dẫn dữ liệu của Amethyst bây giờ là %@. Tất cả dữ liệu đã có của bạn đã được chuyển đến địa chỉ mới.";
+
+"launcher.mcl.downloading_file" = "Đang tải xuống%@";
+"launcher.mcl.error_download" = "Không thể tải xuống %@:%@";
+
+"launcher.menu.custom_controls" = "Tùy chỉnh điều khiển";
+"launcher.menu.install_jar" = "Cài đặt tệp .jar";
+
+"launcher.wait_jit.title" = "Đang đợi JIT";
+"launcher.wait_jit.message" = "Amethyst phụ thuộc vào JIT để Java hoạt động ở mức tối đa hiệu năng.";
+
+"login.error.username.outOfRange" = "Tên người dùng phải có từ 3 đến 16 kí tự";
+
+"login.alert.field.username" = "Tên người dùng";
+
+"login.jit.checking" = "Kiểm tra cho JIT";
+"login.jit.enabled" = "JIT đã được bật";
+"login.jit.fail" = "Không thể bật JIT.";
+"login.jit.fail.title" = "Không thể bật JIT trên thiết bị của bạn.";
+"login.jit.fail.description" = "Không thể sử dụng tích hợp nào để tự động bật JIT trên thiết bị của bạn và giờ đây nó phải được bật theo cách thủ công. Lỗi đã được ghi vào latestlog.txt.";
+
+// Login buttons
+"login.menu.sendlogs" = "Gửi nhật kí của bạn";
+"login.option.add" = "Thêm tài khoản";
+"login.option.select" = "Chọn tài khoản";
+"login.option.demo" = "Tài Khoản Demo";
+"login.option.microsoft" = "Tài khoản Microsoft";
+"login.option.local" = "Tài khoản nội bộ";
+
+"login.warn.title.legacy_device" = "Bản phát hành tiếp theo của Amethyst sẽ không tương thích với thiết bị này.";
+"login.warn.message.legacy_device" = "Để chạy bản phát hành chính tiếp theo, cần có một thiết bị có khả năng chạy iOS 14.";
+"login.warn.title.legacy_ios" = "Bản phát hành tiếp theo của Amethyst sẽ yêu cầu cập nhật hệ thống.";
+"login.warn.message.legacy_ios" = "Để chạy bản phát hành chính tiếp theo, thiết bị này cần chạy iOS 14 trở lên.";
+"login.warn.title.limited_ram" = "Thiết bị này có một lượng bộ nhớ khả dụng hạn chế.";
+"login.warn.message.limited_ram" = "Chúng tôi khuyên bạn nên bật RAM tự động để tránh các vấn đề về hiệu suất và tính không ổn định.";
+
+"login.warn.title.demomode" = "Tài khoản của bạn là Demo";
+"login.warn.message.demomode" = "Chế độ chơi thử sẽ thay thế các chế độ ngoại tuyến và nội bộ. Nó cho phép bạn đăng nhập bằng tài khoản Microsoft chưa mua trò chơi và chơi bản chơi thử, được thêm vào từ phiên bản 1.3.1. Các phiên bản cũ hơn vẫn có bản đầy đủ, vì trình khởi chạy chính thức không đặt bất kì giới hạn nào. Xem trang web của chúng tôi để biết thêm về sự chuyển dời từ chế độ ngoại tuyến.";
+
+"login.warn.title.localmode" = "Chế độ ngoại tuyến bây giờ là Chế độ nội bộ.";
+"login.warn.message.localmode" = "Bạn có thể tiếp tục chơi các phiên bản đã cài đặt, nhưng bạn không còn có thể tải xuống Minecraft nếu không có tài khoản trả phí. Sẽ không có hỗ trợ nào được cung cấp cho các sự cố với tài khoản cục bộ hoặc các phương tiện khác để mua Minecraft.";
+
+"login.msa.error.xsts.noxboxacc" = "Chưa có một hồ sơ Xbox được đăng kí cho tài khoản Microsoft này. Hãy chắc chắn rằng bạn đã tạo một hồ sơ.\nMã lỗi: 2148916233";
+"login.msa.error.xsts.noxbox" = "Xbox Live không khả dụng ở quốc gia của bạn.\nMã lỗi: 2148916235";
+"login.msa.error.xsts.krverify" = "Tài khoản của bạn cần được xác nhận bởi bố mẹ của bạn.\nMã lỗi: 2148916236 hoặc 2148916237.";
+"login.msa.error.xsts.underage" = "Tài khoản của bạn cần được liên kết với một tài khoản phụ huynh.\nMã lỗi: 2148916238";
+
+"login.msa.progress.acquireAccessToken" = "(1/5) Đang nhận Khoá truy cập";
+"login.msa.progress.acquireXBLToken" = "(2/5) Đang nhận Khoá Xbox Live";
+"login.msa.progress.acquireXSTS" = "Đang nhận XSTS";
+"login.msa.progress.acquireXboxProfile" = "(3/5) Đang nhận Hồ sơ Xbox";
+"login.msa.progress.acquireMCToken" = "(4/5) Đang nhận Khoá Minecraft";
+"login.msa.progress.checkMCProfile" = "(5/5) Kiểm tra hồ sơ Minecraft";
+
+"News" = "Tin tức";
+"Settings" = "Thiết lập";
+
+"preference.section.general" = "Cài đặt chung";
+"preference.section.video" = "Cài đặt hình ảnh";
+"preference.section.footer.video" = "Trình kết xuất tự động cho phép Amethyst chọn tùy chọn tốt nhất dựa trên phiên bản Minecraft. Giảm độ phân giải làm giảm khối lượng công việc GPU để có hiệu suất tốt hơn.";
+"preference.section.control" = "Tuỳ chỉnh bộ điều khiển";
+"preference.section.debug" = "Cài đặt gỡ lỗi UI";
+"preference.section.footer.debug" = "Ngoài gỡ lỗi, những cài đặt này có thể giúp ích cho tùy biến điều khiển. Bạn có thể phải khởi động lại launcher.";
+//"preference.section.footer.control" = "";
+"preference.section.java" = "Điều chỉnh Java";
+//"preference.section.footer.java" = "";
+
+"preference.title.confirm" = "Bạn có chắc không?";
+
+"preference.title.game_directory" = "Đường dẫn thư mục của trò chơi";
+"preference.title.confirm.delete_game_directory" = "Thư mục %@ sẽ bị xoá vĩnh viễn và không thể phục hồi.";
+"preference.multidir.add_directory" = "Thêm thư mục trò chơi";
+
+"preference.title.check_sha" = "Kiểm tra các tệp sau khi tải";
+"preference.detail.check_sha" = "Cài đặt này buộc trình khởi chạy kiểm tra hàm băm của thư viện nếu nó có sẵn. Ngăn chặn tải xuống bị hỏng.";
+"preference.title.cosmetica" = "Áo choàng Cosmetica";
+"preference.detail.cosmetica" = "Sử dụng áo choàng từ dịch vụ Cosmetica (trước đây là Arc). Để biết thêm thông tin, truy cập https://cosmetica.cc. Yêu cầu có OptiFine";
+"preference.title.debug_logging" = "Ghi lại thông tin gỡ lỗi";
+"preference.detail.debug_logging" = "Ghi lại những cài đặt và hoạt động vào tệp latestlog.txt. Nó có thể giúp các nhà phát triển phát hiện ra lỗi dễ dàng hơn, nhưng Minecraft có thể chạy chậm hơn vì nhật kí được ghi lại thường xuyên hơn.";
+"preference.title.jitstreamer_server" = "IP server JITStreamer";
+"preference.detail.jitstreamer_server" = "Cho phép thay đổi địa chỉ IP của máy chủ JitStreamer với những máy chủ tự do. Bỏ qua tùy chọn này nếu bạn sử dụng máy chủ JitStreamer mặc định.";
+"preference.title.enable_altkit" = "Bật tích hợp AltKit";
+"preference.detail.enable_altkit" = "Khi được bật, Amethyst sẽ cố gắng kết nối với Máy chủ thay thế cục bộ để bật JIT.";
+"preference.title.appicon" = "Thay đổi icon";
+"preference.detail.appicon" = "Cho phép bạn thay đổi icon màn hình chính cho Amethyst.";
+"preference.title.appicon-default" = "Amethyst, chủ đề sáng";
+"preference.title.appicon-dark" = "Amethyst, chủ đề tối";
+"preference.title.appicon-development" = "Phát triển bút chì";
+"preference.title.hidden_sidebar" = "Mặc định ẩn thanh bên";
+"preference.detail.hidden_sidebar" = "Cho phép bạn ẩn thanh bên trên menu chính theo mặc định và khi xoay.";
+
+"preference.title.reset_warnings" = "Đặt lại tất cả cảnh báo";
+"preference.title.done.reset_warnings" = "Tất cả các cảnh báo đã được đặt lại.";
+
+"preference.title.reset_settings" = "Đặt lại tất cả cài đặt";
+"preference.title.confirm.reset_settings" = "Điều này sẽ đặt lại tất cả các tùy chọn của bạn, báo gồm độ phân giải, kích thước nút, và các chỉ số chạy Java.";
+"preference.title.done.reset_settings" = "Tất cả các thiết lập đã được đặt lại.";
+
+"preference.title.erase_demo_data" = "Xóa dữ liệu trò chơi Demo";
+"preference.title.confirm.erase_demo_data" = "Điều này sẽ xóa tất cả các phiên bản trò chơi Demo và dữ liệu được sử dụng cho tài khoản Demo.";
+"preference.title.done.erase_demo_data" = "Tất cả dữ liệu trò chơi Demo đã bị xóa.";
+
+"preference.title.renderer" = "Trình kết xuất";
+
+"preference.title.renderer.release.auto" = "Tự động";
+"preference.title.renderer.release.gl4es" = "gl4es Thần Thánh";
+"preference.title.renderer.release.angle" = "GÓC";
+"preference.title.renderer.release.zink" = "Kẽm";
+
+"preference.title.renderer.debug.auto" = "Tự động: gl4es hoặc ANGLE";
+"preference.title.renderer.debug.gl4es" = "gl4es 1.1.4 - xuất ra OpenGL 2.1";
+"preference.title.renderer.debug.angle" = "tinygl4angle (1.17+) - xuất ra OpenGL 3.2 (Core Profile, bị giới hạn)";
+"preference.title.renderer.debug.zink" = "Zink (Mesa 21.0) - xuất ra OpenGL 4.1";
+
+"preference.detail.renderer" = "Thay đổi kết xuất OpenGL được sử dụng";
+
+"preference.title.resolution" = "Độ phân giải (%)";
+"preference.detail.resolution" = "Cho phép thay đổi độ phân giải trò chơi.";
+"preference.title.max_framerate" = "Tốc độ Khung Hình tối đa";
+"preference.detail.max_framerate" = "Cho phép bạn giới hạn tốc độ khung hình của trò chơi ở mức 60FPS trên màn hình ProMotion.";
+
+"preference.title.fullscreen_airplay" = "AirPlay toàn màn hình";
+"preference.detail.fullscreen_airplay" = "Cho phép chiếu toàn màn hình cửa sổ game thay vì chiếu mọi thứ trên màn hình ngoài.";
+"preference.title.silence_other_audio" = "Tạm dừng âm thanh khi trò chơi mở ra";
+"preference.detail.silence_other_audio" = "Bật để cho phép Amethyst tạm dừng âm thanh từ các ứng dụng khác, chẳng hạn như Âm nhạc, khi khởi chạy trò chơi.";
+"preference.title.silence_with_switch" = "Tắt âm thanh bằng công tắc im lặng";
+"preference.detail.silence_with_switch" = "Bật để tắt âm thanh khi Chế độ im lặng được bật. Tai nghe và loa ngoài không bị ảnh hưởng.";
+"preference.title.default_gamepad_ctrl" = "Cấu hình bộ điều khiển";
+"preference.title.hardware_hide" = "Ẩn điều khiển khi phần cứng được kết nối";
+"preference.detail.hardware_hide" = "Bật hành vi tự động tắt lớp phủ điều khiển trên màn hình khi chuột hoặc bộ điều khiển trò chơi được kết nối.";
+"preference.title.gesture_mouse" = "Mouse gestures";
+"preference.detail.gesture_mouse" = "Bật các cử chỉ, chẳng hạn như nhấn để đặt khối, giữ để phá khối, cuộn bằng 2";
+"preference.title.gesture_hotbar" = "Cử Chỉ Hotbar";
+"preference.detail.gesture_hotbar" = "Cho phép các cử chỉ, chẳng hạn như chạm vào khe thanh nóng, trao đổi vật phẩm giữa các tay, ném vật phẩm";
+"preference.title.press_duration" = "Độ dài nhấn giữ (ms)";
+"preference.detail.press_duration" = "Khoảng thời gian chạm giữ để phá khối và ném đồ vật.";
+"preference.title.button_scale" = "Độ rộng nút trên màn hình (%)";
+"preference.detail.button_scale" = "Tăng lên nếu nút quá nhỏ, đặc biệt với người dùng iPad.";
+"preference.title.mouse_scale" = "Độ lớn của chuột (%)";
+"preference.detail.mouse_scale" = "Đổi kích thước chuột ảo";
+"preference.title.mouse_speed" = "Tốc độ chuột (%)";
+"preference.detail.mouse_speed" = "Chỉnh tốc độ của chuột ảo";
+"preference.title.virtmouse_enable" = "Chuột ảo";
+"preference.detail.virtmouse_enable" = "Bật tùy chọn này để khởi động trò chơi với chuột ảo được bật sẵn";
+"preference.title.slideable_hotbar" = "Thanh vật phẩm có thể trượt";
+"preference.detail.slideable_hotbar" = "Làm thanh vật phẩm có thể trượt, hoạt động như cuộn nút giữa chuột";
+
+"preference.title.gyroscope_enable" = "Bật con quay hồi chuyển";
+"preference.detail.gyroscope_enable" = "Kích hoạt tính năng này sẽ cho phép bạn tham gia trò chơi bằng cách xoay thiết bị của mình";
+"preference.title.gyroscope_invert_x_axis" = "Đảo ngược con quay hồi chuyển trái và phải";
+"preference.detail.gyroscope_invert_x_axis" = "Đảo ngược trục X của con quay hồi chuyển";
+"preference.title.gyroscope_sensitivity" = "Độ nhạy con quay hồi chuyển";
+"preference.detail.gyroscope_sensitivity" = "Điều chỉnh độ nhạy của điều khiển bằng con quay hồi chuyển";
+
+"preference.title.java_home" = "Sử dụng Java 17 cho Minecraft < 1.17";
+"preference.detail.java_home" = "Java 8 được sử dụng theo mặc định cho các phiên bản đó. Bật tùy chọn này để bắt buộc sử dụng Java 17, tuy nhiên khả năng tương thích không được đảm bảo.";
+"preference.title.java_args" = "Các chỉ số chạy JVM";
+"preference.detail.java_args" = "Truyền đối số cho Java khi khởi chạy Minecraft. Hãy cẩn thận, điều này có thể khiến trò chơi bị sập nếu sửa đổi không đúng cách.";
+"preference.placeholder.java_args" = "Nhập các chỉ số...";
+"preference.title.auto_ram" = "RAM tự động";
+"preference.detail.auto_ram" = "Bật tự động điều chỉnh RAM";
+"preference.warn.auto_ram" = "Tắt tùy chọn này trên thiết bị chưa được jailbreak có thể gây ra sự thiếu ổn định. Chú ý khi tiếp tục.";
+"preference.title.allocated_memory" = "RAM cho Java (MB)";
+"preference.detail.allocated_memory" = "Điều chỉnh số lượng bộ nhớ được cung cấp cho Minecraft";
+"preference.warn.allocated_memory" = "Mức này vượt giới hạn bộ nhớ iOS cho app. Game có thể bị iOS tắt khi đang tải hoặc đang chơi; nếu vậy hãy giảm xuống.";
+"preference.title.custom_env" = "Các chỉ số môi trường";
+"preference.detail.custom_env" = "Tùy chọn này đang được xây dựng. Trong khi chờ đợi, hãy tạo và chỉnh sửa custom_env.txt.";
+
+"preference.title.debug_skip_wait_jit" = "Bỏ qua thông bảo \"Đang đợi JIT\"";
+"preference.detail.debug_skip_wait_jit" = "Tùy chọn này không cho phép chạy trò chơi mà không có JIT, thay vào đó trình khởi chạy sẽ bỏ qua việc kiểm tra. Hữu ích nếu kiểm tra thất bại với một số trình jailbreak.";
+"preference.title.debug_ipad_ui" = "Mở khóa giao diện iPadOS";
+"preference.detail.debug_ipad_ui" = "Mở khóa giao diện người dùng mở rộng cho iPad (thông báo, bàn phím,..) nếu được bật hoặc giao diện iPhone bị tắt.";
+"preference.title.debug_auto_correction" = "Tự động sửa";
+"preference.detail.debug_auto_correction" = "Cho phép tự động sửa khi nhập văn bản trong game.";
+"preference.title.debug_hide_home_indicator" = "Ẩn thanh home";
+"preference.detail.debug_hide_home_indicator" = "Tùy chọn này sẽ tắt khoá thanh điều hướng. Sử dụng tính năng \"Truy cập được hướng dẫn\" để ẩn và khoá thanh điều hướng cùng lúc.";
+"preference.title.debug_show_layout_bounds" = "Hiển thị đường viền bố cục";
+"preference.detail.debug_show_layout_bounds" = "Hiển thị ranh giới, lề";
+"preference.title.debug_show_layout_overlap" = "Hiện sắp xếp chồng lên nhau";
+"preference.detail.debug_show_layout_overlap" = "Đặt màu nền cho mỗi vùng để phát hiện những vùng bị chồng.";
+
+"controller_configurator.title.current" = "Tập tin cấu hình Gamepad";
+"controller_configurator.title.type.xbox" = "Xbox";
+"controller_configurator.title.type.playstation" = "PlayStation";
+
+"controller_configurator.xbox.title.bumper_left" = "Cản trái";
+"controller_configurator.xbox.title.bumper_right" = "Cản phải";
+"controller_configurator.xbox.title.trigger_left" = "Bấm nút trái";
+"controller_configurator.xbox.title.trigger_right" = "Đúng ngòi nổ";
+"controller_configurator.xbox.title.named_back" = "Hướng dẫn";
+"controller_configurator.xbox.title.named_start" = "Thực đơn";
+"controller_configurator.xbox.title.named_a" = "A";
+"controller_configurator.xbox.title.named_b" = "B";
+"controller_configurator.xbox.title.named_x" = "X";
+"controller_configurator.xbox.title.named_y" = "Y";
+"controller_configurator.xbox.title.dpad_up" = "Lên";
+"controller_configurator.xbox.title.dpad_down" = "Xuống";
+"controller_configurator.xbox.title.dpad_left" = "Bên trái";
+"controller_configurator.xbox.title.dpad_right" = "Phải";
+"controller_configurator.xbox.title.thumb_left" = "Nhấp chuột trái";
+"controller_configurator.xbox.title.thumb_right" = "Nhấp chuột phải";
+
+"controller_configurator.playstation.title.bumper_left" = "L1";
+"controller_configurator.playstation.title.bumper_right" = "R1";
+"controller_configurator.playstation.title.trigger_left" = "L2";
+"controller_configurator.playstation.title.trigger_right" = "R2";
+"controller_configurator.playstation.title.named_back" = "Chọn";
+"controller_configurator.playstation.title.named_start" = "Bắt đầu";
+"controller_configurator.playstation.title.named_a" = "Đi qua";
+"controller_configurator.playstation.title.named_b" = "Vòng tròn";
+"controller_configurator.playstation.title.named_x" = "Quảng trường";
+"controller_configurator.playstation.title.named_y" = "Tam giác";
+"controller_configurator.playstation.title.dpad_up" = "Lên";
+"controller_configurator.playstation.title.dpad_down" = "Xuống";
+"controller_configurator.playstation.title.dpad_left" = "Bên trái";
+"controller_configurator.playstation.title.dpad_right" = "Phải";
+"controller_configurator.playstation.title.thumb_left" = "L3";
+"controller_configurator.playstation.title.thumb_right" = "R3";
+
+"controller_configurator.section.config_files" = "Tập tin cấu hình hiện tại";
+"controller_configurator.section.game_mappings" = "Ánh Xạ Trò chơi";
+"controller_configurator.section.footer.game_mappings" = "Ràng buộc khi chuột bị khóa trong trò chơi.";
+"controller_configurator.section.menu_mappings" = "Ánh Xạ Menu";
+"controller_configurator.section.footer.menu_mappings" = "Các ràng buộc khi chuột không bị khóa, chẳng hạn như trên màn hình tiêu đề hoặc trong menu tạm dừng.";
+"controller_configurator.section.controller_style" = "Loại Bộ điều khiển";
+"controller_configurator.section.footer.controller_style" = "Hiển thị các tên nút điều khiển khác nhau trong bộ cấu hình này.";
+
+/* BowCobble Launcher */
+"coco.account.hint" = "Có 2 loại tài khoản độc lập. LOCAL: chỉ cần tên nhân vật, tạo và lưu ngay trên máy, không cần Microsoft; app tự tải Minecraft và gói BowCobble, chơi đơn và vào server online-mode=false như BowCobble VN. MICROSOFT: đăng nhập chính thức. Theo EULA của Minecraft, người chơi cần sở hữu Minecraft: Java Edition.";
+"coco.account.error.local_download" = "Thiếu file Minecraft chính thức và trên máy chưa xác minh tài khoản Microsoft đã mua Minecraft: Java Edition. Tài khoản Local vẫn được giữ nguyên.";
+"coco.pack.error.manifest" = "Không tải được danh sách gói BowCobble VN. Kiểm tra kết nối mạng rồi thử lại (lần đầu nên dùng Wi-Fi, khoảng 500 MB).";
+"coco.account.option.local" = "CHƠI BẰNG TÀI KHOẢN LOCAL";
+"coco.account.option.microsoft" = "ĐĂNG NHẬP MICROSOFT";
+"coco.account.error.name_chars" = "Tên dài 3-16 ký tự, chỉ gồm chữ cái không dấu, số và dấu gạch dưới (_).";
+"coco.account.error.exists" = "Đã có tài khoản mang tên này.";
+"preference.title.quality_preset" = "Cấu hình hiệu năng";
+"preference.detail.quality_preset" = "Thấp: độ phân giải 50%, khoá 30 FPS, tầm nhìn ngắn, ít hiệu ứng (hợp máy cũ hoặc máy nóng). Cân bằng: 75%, 60 FPS. Cao: độ phân giải gốc, 120 FPS trên màn ProMotion. Tuỳ chỉnh: giữ giá trị bạn tự đặt. Thiết lập trong game được ghi ở lần chơi kế tiếp; vẫn đổi lại được trong game.";
+"coco.preset.low" = "Thấp";
+"coco.preset.balanced" = "Cân bằng";
+"coco.preset.high" = "Cao";
+"coco.preset.custom" = "Tuỳ chỉnh";
+"preference.title.memory_status" = "Bộ nhớ thiết bị";
+"preference.title.memory_recommended" = "Dùng RAM khuyến nghị";
+"coco.memory.status" = "RAM máy %.1f GB · iOS cho app này %@ · Increased Memory Limit: %@\nJava đang dùng %.1f GB · khuyến nghị %d MB · an toàn tối đa %d MB";
+"coco.memory.entitlement.on" = "đã bật";
+"coco.memory.entitlement.off" = "chưa bật";
+"coco.memory.recommended" = "%d MB cho gói BowCobble trên máy này";
+"coco.memory.selected" = "Cấp cho Java %d MB (%.2f GB)";
+"coco.memory.too_high" = "Vượt mức an toàn: iOS có thể tắt game khi hết bộ nhớ.";
+"coco.memory.help.on" = "Bản cài này được ký kèm quyền Increased Memory Limit nên iOS cho dùng nhiều bộ nhớ hơn. Giữ RAM Java không vượt mức an toàn hiển thị; phần còn lại dành cho mã gốc và đồ hoạ của Minecraft.";
+"coco.memory.help.off" = "Bản cài này CHƯA được ký kèm quyền Increased Memory Limit nên iOS giới hạn bộ nhớ thấp hơn. App không tự bật được quyền này, vì nó phụ thuộc cách ký app. Cài bằng SideStore: dùng app GetMoreRam (github.com/hugeBlack/GetMoreRam), đăng nhập cùng Apple ID, mục App IDs › chọn BowCobble Launcher › Add Increased Memory Limit, rồi cài lại BowCobble Launcher từ SideStore. Hoặc cài bằng iloader 2.4.1 trở lên (Import IPA). Trong lúc chưa có, giữ RAM Java không vượt mức an toàn.";
+"coco.jit.slow" = "Vẫn chưa bật được JIT. Kiểm tra LocalDevVPN đã kết nối (đang bật Wi-Fi), rồi mở StikDebug bật JIT cho BowCobble Launcher. Có thể bấm Huỷ rồi bấm Chơi lại.";
+"coco.jit.timeout" = "Đã dừng chờ JIT sau 10 phút. Bật LocalDevVPN, mở StikDebug rồi bấm Chơi lại.";
+"coco.autolocal.title" = "Đã tải xong Minecraft";
+"coco.autolocal.message" = "Từ giờ có thể chơi bằng tài khoản Local. Nhập tên nhân vật của bạn trên BowCobble VN (3-16 ký tự). Nếu trùng tên tài khoản Microsoft, tài khoản Microsoft sẽ chuyển thành Local và được đăng xuất khỏi app.";
+"coco.autolocal.switch" = "Chuyển sang Local";
+"coco.autolocal.keep" = "Giữ Microsoft";
+"coco.autolocal.failed" = "Không tạo được tài khoản Local. Game sẽ chạy bằng tài khoản Microsoft.";
+"coco.home.eyebrow" = "BOWCOBBLE VN · 1.21.1";
+"coco.home.title" = "Khám phá Cảng Vĩnh Hà\n& Thế Giới Pokémon";
+"coco.home.subtitle" = "Bản Mobile Lite 99 mod + Giao diện 5D/6D cho iPhone & iPad.";
+"coco.home.name_label" = "Tên trong game";
+"coco.home.name_hint" = "Nhập tên (3–16 ký tự)";
+"coco.home.name_saved" = "✓ Tài khoản đã lưu";
+"coco.home.play" = "CHƠI";
+"coco.home.status_checking" = "Đang kiểm tra máy chủ…";
+"coco.home.status_online" = "%d online";
+"coco.home.status_offline" = "Offline";
+"coco.home.meta" = "Launcher %@ · RAM %ld MB";
+"coco.home.rail.discord" = "Discord";
+"coco.home.rail.controls" = "Nút bấm";
+"coco.home.rail.folder" = "Thư mục";
+"coco.home.rail.guide" = "Hướng dẫn";
+"coco.home.rail.settings" = "Cài đặt";
+"coco.home.folder_path" = "Mở app Tệp › Trên iPhone › BowCobble Launcher. Thư mục game:\n%@";
+"coco.home.busy.prepare" = "Đang chuẩn bị trò chơi…";
+"coco.home.busy.download" = "Tải Minecraft và gói BowCobble";
+"coco.home.busy.login" = "Đang đăng nhập Microsoft…";
+"coco.home.error.title" = "Chưa vào được game";
+"coco.home.error.profile" = "Không tìm thấy hồ sơ BowCobble VN. Hãy mở lại app.";
+"coco.home.error.account" = "Không tạo được tài khoản với tên này. Thử lại hoặc đổi tên khác.";
+"coco.home.error.versions" = "Không lấy được danh sách phiên bản Minecraft. Kiểm tra mạng rồi bấm CHƠI lại.";
+"coco.home.first.title" = "Cần file Minecraft để chơi";
+"coco.home.first.message" = "Tài khoản Local \"%@\" đã được tạo và lưu trên máy, không cần Microsoft. Máy chưa có file Minecraft của Mojang: chỉ tải được khi trên máy có một tài khoản Microsoft ĐÃ MUA Minecraft: Java Edition được xác minh. Sau đó bạn vẫn chơi bằng \"%@\" (Local).";
+"coco.home.first.message_noname" = "Máy chưa có file Minecraft của Mojang: chỉ tải được khi trên máy có một tài khoản Microsoft ĐÃ MUA Minecraft: Java Edition được xác minh. Tài khoản Local vẫn chơi bằng tên của bạn.";
+"coco.home.first.login" = "XÁC MINH BẰNG MICROSOFT (thêm tài khoản, không đổi Local)";
+"coco.home.first.buy" = "Chưa có Minecraft: Java Edition? Mua tại minecraft.net";
+"coco.home.first.later" = "Để sau";
+"coco.home.demo.title" = "Tài khoản chưa mua Minecraft";
+"coco.home.demo.message" = "Tài khoản Microsoft này chưa mua Minecraft: Java Edition nên không tải được game. Hãy đăng nhập tài khoản đã mua.";
+"coco.home.nojit.title" = "Bản cài này không bật được JIT";
+"coco.home.nojit.message" = "Minecraft cần JIT để chạy. Bản cài bằng ESign, KSign hoặc chứng chỉ doanh nghiệp không có quyền này. Hãy cài lại BowCobble Launcher bằng SideStore hoặc iloader, rồi bật JIT bằng StikDebug (xem mục Hướng dẫn).";
+"coco.settings.title" = "Cài đặt";
+"coco.settings.close" = "Đóng";
+"coco.settings.ram" = "Bộ nhớ cho game";
+"coco.settings.ram_note" = "Máy có %.1f GB RAM · iOS cho app %@ · khuyên dùng %d MB";
+"coco.settings.ram_entitlement_on" = "Quyền tăng bộ nhớ (Increased Memory Limit): đã bật";
+"coco.settings.ram_entitlement_off" = "Quyền tăng bộ nhớ (Increased Memory Limit): chưa bật · chạm để xem cách bật";
+"coco.settings.resolution" = "Độ phân giải";
+"coco.settings.resolution_note" = "Giảm để tăng FPS và đỡ nóng máy";
+"coco.settings.preset" = "Cấu hình hiệu năng";
+"coco.settings.preset_note.low" = "Thấp: độ phân giải 50%, khoá 30 FPS, tầm nhìn 4, ít hiệu ứng. Hợp máy cũ hoặc máy nóng. Thiết lập trong game được ghi ở lần CHƠI kế tiếp.";
+"coco.settings.preset_note.balanced" = "Cân bằng: độ phân giải 75%, 60 FPS, tầm nhìn 6. Thiết lập trong game được ghi ở lần CHƠI kế tiếp.";
+"coco.settings.preset_note.high" = "Cao: độ phân giải gốc, tới 120 FPS, tầm nhìn 10. Cho máy đời mới, nóng và tốn pin hơn.";
+"coco.settings.preset_note.custom" = "Tuỳ chỉnh: đang dùng giá trị bạn tự chỉnh. Chọn Thấp, Cân bằng hoặc Cao để đặt lại.";
+"coco.settings.renderer" = "Bộ dựng hình";
+"coco.settings.renderer_auto" = "Tự động";
+"coco.settings.renderer_note" = "Tự động (MobileGlues) chạy được trên hầu hết máy. Lỗi hình thì thử ANGLE; Zink chỉ dành cho máy đời mới.";
+"coco.settings.fps" = "Màn 120 Hz";
+"coco.settings.fps_note" = "120 Hz mượt hơn trên màn ProMotion nhưng nóng và tốn pin hơn.";
+"coco.settings.controls" = "Chỉnh bố cục nút cảm ứng";
+"coco.settings.folder" = "Mở thư mục game";
+"coco.settings.sidemods" = "Mod riêng (SideMods)";
+"coco.settings.sidemods_note" = "Bỏ file .jar mod riêng của bạn vào thư mục này (app Tệp). Launcher không xoá, người khác không phải tải. Chỉ dùng mod client đúng bản Fabric 1.21.1; mod lỗi thì gỡ ra rồi bấm Chơi lại.";
+"coco.settings.send_log" = "Gửi log lỗi cho admin";
+"coco.settings.advanced" = "Cài đặt nâng cao (Amethyst)";
+"coco.settings.no_log" = "Chưa có log. Hãy bấm CHƠI một lần rồi gửi lại.";
+"coco.settings.about" = "BowCobble Launcher iOS %@ · GPL-3.0";
+"coco.settings.verify" = "Kiểm tra lại toàn bộ file";
+"coco.settings.verify_done" = "✓ Lần CHƠI tới sẽ kiểm tra lại toàn bộ file";
+"preference.title.coco_home_ui" = "Giao diện BowCobble";
+"preference.detail.coco_home_ui" = "Tắt để dùng giao diện Amethyst đầy đủ (quản lý tài khoản, hồ sơ, thư mục game).";
+"coco.settings.ram_note_nolimit" = "Máy có %.1f GB RAM · khuyên dùng %d MB";
+"coco.memory.capped" = "Máy chưa có quyền tăng bộ nhớ nên tối đa %d MB cho Java (cao hơn nữa iOS sẽ tắt game).";
+"coco.memory.lowered.title" = "Đã giảm RAM cho Java";
+"coco.memory.lowered" = "Bản cài này chưa có quyền tăng bộ nhớ (Increased Memory Limit) nên iOS chỉ cho app khoảng %@. RAM cho Java đã giảm từ %d MB xuống %d MB để game không bị tắt giữa chừng. Bật quyền bằng app GetMoreRam (github.com/hugeBlack/GetMoreRam) rồi cài lại từ SideStore, hoặc cài bằng iloader 2.4.1 trở lên (Import IPA).";
+"coco.mg.title" = "Đồ hoạ nâng cao (MobileGlues)";
+"coco.mg.note" = "Chỉ có tác dụng với trình vẽ Tự động (MobileGlues), áp dụng từ lần bấm CHƠI tiếp theo. Mặc định là bộ cài đặt chạy ổn nhất trên iPhone. Hình lỗi hoặc văng game sau khi chỉnh thì bấm Đặt lại.";
+"coco.mg.reset_all" = "Đặt lại đồ hoạ nâng cao";
+"coco.mg.reset_all_message" = "Đưa mọi mục MobileGlues về mặc định của BowCobble Launcher.";
+"coco.mg.default_suffix" = " (mặc định)";
+"coco.mg.cancel" = "Huỷ";
+"coco.mg.val.on" = "Bật";
+"coco.mg.val.off" = "Tắt";
+"coco.mg.opt.no_error" = "Bỏ qua lỗi shader";
+"coco.mg.opt.ext_timer_query" = "Mở rộng Timer Query";
+"coco.mg.opt.ext_compute_shader" = "Mở rộng Compute Shader";
+"coco.mg.opt.ext_dsa" = "Direct State Access";
+"coco.mg.opt.ext_gl43" = "Mở rộng OpenGL 4.3";
+"coco.mg.opt.glsl_cache_mb" = "Cache GLSL";
+"coco.mg.opt.multidraw_mode" = "Chế độ Multidraw";
+"coco.mg.opt.angle_depth_fix" = "Sửa lỗi xoá Depth của ANGLE";
+"coco.mg.opt.gl_version" = "Phiên bản OpenGL";
+"coco.mg.opt.fsr1" = "Nâng cấp FSR 1.0";
+"coco.mg.help.no_error" = "Bỏ qua lỗi khi dịch shader thay vì dừng. Mức cao giúp mod/shader lạ chạy được nhưng có thể gây lỗi hình.";
+"coco.mg.help.ext_timer_query" = "Báo cho game là có GL_ARB_timer_query (đo thời gian vẽ). Đa số mod không cần.";
+"coco.mg.help.ext_compute_shader" = "Báo cho game là có compute shader. Chỉ bật khi mod/shader yêu cầu; có thể gây văng.";
+"coco.mg.help.ext_dsa" = "Báo cho game là có Direct State Access. Tắt thường ổn định hơn trên iPhone.";
+"coco.mg.help.ext_gl43" = "Báo cho game là có OpenGL 4.3. Chỉ bật khi mod yêu cầu; có thể gây lỗi hình.";
+"coco.mg.help.glsl_cache_mb" = "Dung lượng lưu shader đã dịch để lần sau vào game nhanh hơn, đỡ khựng.";
+"coco.mg.help.multidraw_mode" = "Cách MobileGlues gom các lệnh vẽ. Hình lỗi thì thử DrawElements.";
+"coco.mg.help.angle_depth_fix" = "Cách khắc phục lỗi xoá bộ đệm độ sâu của ANGLE (hình chớp, mất khối). Chỉ thử khi gặp lỗi đó.";
+"coco.mg.help.gl_version" = "Phiên bản OpenGL báo cho game. Mặc định là 4.0.";
+"coco.mg.help.fsr1" = "Vẽ ở độ phân giải thấp rồi phóng to bằng AMD FSR 1.0: nhẹ máy hơn, hình mờ hơn.";
+"coco.mg.no_error.1" = "Tắt";
+"coco.mg.no_error.2" = "Mức 1 (một phần)";
+"coco.mg.no_error.3" = "Mức 2 (toàn bộ)";
+"coco.mg.multidraw_mode.0" = "Tự động";
+"coco.mg.multidraw_mode.1" = "Indirect";
+"coco.mg.multidraw_mode.2" = "Unroll (BaseVertex)";
+"coco.mg.multidraw_mode.4" = "DrawElements (tương thích nhất)";
+"coco.mg.angle_depth_fix.0" = "Tắt";
+"coco.mg.angle_depth_fix.1" = "Cách 1";
+"coco.mg.angle_depth_fix.2" = "Cách 2";
+"coco.mg.gl_version.0" = "Mặc định (OpenGL 4.0)";
+"coco.mg.fsr1.0" = "Tắt";
+"coco.mg.fsr1.1" = "Chất lượng cao nhất";
+"coco.mg.fsr1.2" = "Chất lượng";
+"coco.mg.fsr1.3" = "Cân bằng";
+"coco.mg.fsr1.4" = "Hiệu năng";
+"coco.update.title" = "Có bản BowCobble Launcher mới";
+"coco.update.message" = "Đã có bản %@ (build %ld), máy bạn đang dùng %@ (build %@). iOS không cho app tự cài đè: cài bằng SideStore thì bấm Cập nhật bằng SideStore; cài bằng iloader/ESign thì mở trang tải IPA rồi cài đè. Dữ liệu, thế giới và tài khoản giữ nguyên.";
+"coco.update.sidestore" = "Cập nhật bằng SideStore";
+"coco.update.page" = "Mở trang tải IPA";
+"coco.update.later" = "Để sau";
+"coco.memory.over_safe" = "Cho vượt mức an toàn: %@";
+"coco.memory.over_safe_title" = "Cho vượt mức an toàn?";
+"coco.memory.over_safe_warning" = "Bản cài này chưa có quyền tăng bộ nhớ nên mức an toàn là %d MB. Vượt mức này, iOS rất dễ tắt game khi đang tải hoặc vào thế giới. Bạn tự chịu rủi ro. Bật quyền tăng bộ nhớ bằng app GetMoreRam (github.com/hugeBlack/GetMoreRam) rồi cài lại từ SideStore thì không cần bật mục này.";
+"coco.memory.over_safe_enable" = "Bật (tự chịu rủi ro)";
+"coco.memory.mf_dynamic" = "Nạp model khi cần (tiết kiệm RAM): %@";
+"coco.memory.vm_error" = "iOS không cấp được một vùng nhớ liền cho Java, kể cả khi đã hạ xuống %d MB. Hãy tắt hẳn BowCobble Launcher (vuốt lên khỏi màn đa nhiệm) rồi mở lại, hoặc khởi động lại iPhone, rồi bấm CHƠI lại.";
+"coco.unlock.row" = "Mở khoá RAM (bật Increased Memory Limit)";
+"coco.unlock.title" = "Mở khoá RAM";
+"coco.unlock.message" = "BowCobble cần mở khoá RAM (đủ RAM cho gói BowCobble) mới chơi được. Đăng nhập ĐÚNG Apple ID đã dùng để cài BowCobble Launcher (SideStore). BowCobble Launcher bật quyền Increased Memory Limit cho app này trên tài khoản đó, rồi bạn làm mới/cài lại BowCobble Launcher trong SideStore. Mật khẩu chỉ gửi tới Apple, không lưu lại.\n\nDựa trên ý tưởng GetMoreRam (hugeBlack) và thư viện isideload (nab138, MIT).";
+"coco.unlock.appleid" = "Apple ID (email)";
+"coco.unlock.password" = "Mật khẩu Apple ID";
+"coco.unlock.start" = "Mở khoá";
+"coco.unlock.cancel" = "Huỷ";
+"coco.unlock.retry" = "Thử lại";
+"coco.unlock.step.login" = "Đang đăng nhập Apple ID...";
+"coco.unlock.step.teams" = "Đang mở tài khoản nhà phát triển...";
+"coco.unlock.step.appids" = "Đang tìm App ID của BowCobble Launcher...";
+"coco.unlock.step.enable" = "Đang bật Increased Memory Limit...";
+"coco.unlock.2fa.title" = "Mã xác minh Apple";
+"coco.unlock.2fa.devices" = "Nhập mã 6 số Apple vừa gửi tới thiết bị Apple của bạn.";
+"coco.unlock.2fa.sms" = "Nhập mã 6 số Apple vừa gửi qua SMS tới %@.";
+"coco.unlock.2fa.submit" = "Xác nhận";
+"coco.unlock.2fa.devices_button" = "Gửi mã tới thiết bị";
+"coco.unlock.2fa.sms_button" = "Gửi SMS tới %@";
+"coco.unlock.done.title" = "Đã bật Increased Memory Limit";
+"coco.unlock.done.message" = "Bước cuối, chọn 1 trong 2 cách để SideStore ký lại BowCobble Launcher (dữ liệu và game giữ nguyên; LocalDevVPN phải đang bật):
+1. CÀI LẠI QUA SIDESTORE: mở SideStore và cài đè ngay.
+2. REFRESH TRONG SIDESTORE: mở SideStore › My Apps › bấm Refresh ở BowCobble Launcher.
+Xong mở lại BowCobble Launcher: RAM chọn được đủ mức BowCobble cần (dòng đầu log ghi increased-memory-limit: YES). Cài bằng iloader thì cài lại IPA bằng iloader.";
+"coco.unlock.refresh_sidestore" = "REFRESH TRONG SIDESTORE";
+"coco.unlock.open_sidestore" = "CÀI LẠI QUA SIDESTORE";
+"coco.unlock.error.title" = "Chưa mở khoá được";
+"coco.unlock.error.noappid" = "Không thấy App ID %@ trên Apple ID này. Hãy đăng nhập đúng Apple ID mà SideStore dùng để cài BowCobble Launcher.";
+"coco.unlock.error.noteam" = "Apple ID này chưa có nhóm nhà phát triển. Hãy cài BowCobble Launcher bằng SideStore với Apple ID này trước.";
+"coco.unlock.error.login" = "Đăng nhập Apple ID không được (sai mật khẩu, mã xác minh, hoặc đã huỷ).\n\n%@";
+"coco.unlock.error.other" = "Có lỗi khi nói chuyện với Apple. Thử lại sau ít phút.\n\n%@";
+"coco.home.retry" = "THỬ LẠI";
+"coco.install.blocked.title" = "Cần file Minecraft để chơi";
+"coco.install.blocked.message" = "Chưa chơi được Minecraft %1$@ vì một bước bị chặn:\n%2$@\n\nTài khoản Local \"%3$@\" vẫn được giữ, không bị đổi sang Microsoft. Các phần không bị chặn đã được chuẩn bị xong. Đăng nhập Microsoft (đã mua) chỉ để xác minh quyền tải file Mojang; sau đó vẫn chơi bằng \"%3$@\".";
+"coco.install.group.java" = "Java 21";
+"coco.install.group.fabric" = "Fabric và thư viện ngoài Mojang";
+"coco.install.group.metadata" = "Thông tin phiên bản Minecraft";
+"coco.install.group.libraries" = "Thư viện + client Minecraft";
+"coco.install.group.assets" = "Assets Minecraft";
+"coco.install.group.cocopack" = "Gói BowCobble";
+"coco.install.state.READY" = "sẵn sàng";
+"coco.install.state.BLOCKED" = "BỊ CHẶN";
+"coco.install.state.WAITING" = "chưa làm được";
+"coco.install.state.FAILED" = "LỖI";
+"coco.install.state.NOT_NEEDED" = "không cần";
+"coco.install.counts" = " — %1$lu/%2$lu file hợp lệ, %3$lu vừa tải";
+"coco.install.waiting_for" = " — cần %@ trước";
+"coco.install.reason.no_owner" = "file chính thức của Mojang; trên máy chưa xác minh tài khoản Microsoft nào đã mua Minecraft: Java Edition";
+"coco.install.reason.no_java" = "không tìm thấy Java 21 đi kèm app; hãy cài lại BowCobble Launcher";
+"coco.install.detail.pack_offline" = "không kiểm tra được bản mới, dùng gói đã cài";
+"coco.install.failed.message" = "Chưa chuẩn bị xong:\n%@\n\nFile đã tải và kiểm tra đúng được giữ lại; THỬ LẠI chỉ tải phần còn thiếu.";
+"coco.ram.min.title" = "Chưa đủ RAM cho BowCobble";
+"coco.ram.min.message" = "RAM cấp cho game đang là %1$d MB. Trên máy này gói BowCobble cần tối thiểu %2$d MB mới cho chơi; chơi mượt nên đặt từ %3$d MB. Vào Cài đặt › RAM để tăng (mức an toàn của máy: %4$d MB).";
+"coco.ram.min.message_locked" = "RAM cấp cho game đang là %1$d MB. Trên máy này gói BowCobble cần tối thiểu %2$d MB mới cho chơi; chơi mượt nên đặt từ %3$d MB. Bản cài này chưa mở khoá RAM nên iOS chỉ cho khoảng %4$d MB: bấm MỞ KHOÁ RAM, xong cài lại hoặc Refresh trong SideStore rồi đặt lại RAM trong Cài đặt.";
+"coco.ram.min.unlock" = "MỞ KHOÁ RAM";
+"coco.ram.min.settings" = "Mở Cài đặt RAM";
+"coco.settings.recording_hide" = "Nút khi chụp/quay màn hình: %@";
+"coco.settings.recording_hide.hidden" = "Ẩn";
+"coco.settings.recording_hide.shown" = "Hiện";
+"coco.settings.recording_hide_note" = "Ẩn: ảnh chụp, video quay màn hình và livestream chỉ có hình game, không có nút (trên màn hình vẫn thấy nút để bấm). Hiện: ảnh và video có đủ nút, tiện khi chụp gửi báo lỗi hoặc hướng dẫn.";

@@ -1,0 +1,548 @@
+/*
+  Localizable.strings
+  StringLocalization
+*/
+
+"game.menu.force_close" = "Force close";
+"game.menu.confirm.force_close" = "Are you sure you want to force close?";
+"game.menu.log_output" = "Log output";
+"game.menu.custom_controls" = "Custom controls";
+
+"game.note.airplay" = "Minecraft is being displayed in AirPlay mirrored display";
+
+"game.title.exit_code" = "Game exited with code %d";
+
+// The play button
+"Play" = "Play";
+"Details" = "Details";
+
+// Version categories
+"Installed" = "Installed";
+"Snapshot" = "Snapshot";
+"Releases" = "Releases";
+"Unstable" = "Unstable";
+"Old-beta" = "Old-beta";
+"Old-alpha" = "Old-alpha";
+
+// Custom controls
+"Copy" = "Copy";
+"Edit" = "Edit";
+"Move" = "Move";
+"Remove" = "Remove";
+"Resize" = "Resize";
+// Visibility
+"Always" = "Always";
+"In game" = "In game";
+"In menu" = "In menu";
+
+"custom_controls.button_edit.forward_lock" = "Forward lock";
+"custom_controls.button_edit.name" = "Name";
+"custom_controls.button_edit.size" = "Size";
+"custom_controls.button_edit.mapping" = "Mapping";
+"custom_controls.button_edit.orientation" = "Orientation";
+"custom_controls.button_edit.toggleable" = "Toggleable";
+"custom_controls.button_edit.mouse_pass" = "Mouse pass";
+"custom_controls.button_edit.swipeable" = "Swipeable";
+"custom_controls.button_edit.bg_color" = "Background color";
+"custom_controls.button_edit.stroke_width" = "Stroke width (dp)";
+"custom_controls.button_edit.stroke_color" = "Stroke color";
+"custom_controls.button_edit.corner_radius" = "Corner radius (%)";
+"custom_controls.button_edit.opacity" = "Opacity (%)";
+"custom_controls.button_edit.visibility" = "Visibility";
+
+"custom_controls.button_menu.add_subbutton" = "Add sub-button";
+"custom_controls.control_menu.discard_changes" = "Discard changes";
+"custom_controls.control_menu.exit" = "Exit";
+"custom_controls.control_menu.exit.warn" = "You are about to exit without saving changes.";
+"custom_controls.control_menu.save" = "Save";
+"custom_controls.control_menu.save.error.json" = "JSON error";
+"custom_controls.control_menu.save.error.write" = "Error saving file";
+"custom_controls.control_menu.load" = "Load";
+"custom_controls.control_menu.make_default" = "Make default";
+"custom_controls.control_menu.safe_area" = "Safe area";
+"custom_controls.control_menu.add_button" = "Add button";
+"custom_controls.control_menu.add_drawer" = "Add drawer";
+"custom_controls.control_menu.add_joystick" = "Add joystick";
+"custom_controls.error.incompatible" = "This control version (code %d) is not implemented in this launcher build.";
+"custom_controls.hint" = "Long-press anywhere on screen for more options";
+
+"init.migrateDir" = "The Amethyst data directory is now %@. All of your existing data has been moved to the new location.";
+
+"java.error.missing_main_class" = "%@ is missing main class attribute. If this is a mod, put it into the “mods” folder of your selected instance.";
+"java.error.missing_runtime" = "%@ requires Java %d or later to run. Please install it first and specify it in Manage Runtimes.";
+
+"launcher.mcl.downloading_file" = "Downloading %@";
+"launcher.mcl.error_download" = "Failed to download %@: %@";
+
+"launcher.menu.custom_controls" = "Custom controls";
+"launcher.menu.execute_jar" = "Execute .jar";
+
+"launcher.wait_jit.title" = "Waiting for JIT";
+"launcher.wait_jit.message" = "Amethyst relies on Just-in-time compilation for Java to work at maximum performance.";
+"launcher.wait_jit_trollstore.message" = "If you still see this message, please enable URL Scheme in TrollStore.";
+
+"login.error.username.outOfRange" = "Username must be at least 3 characters and a maximum of 16 characters";
+
+"login.alert.field.username" = "Username";
+
+"login.jit.checking" = "Checking for JIT";
+"login.jit.enabled" = "JIT has been enabled";
+"login.jit.fail" = "JIT could not be enabled.";
+"login.jit.fail.title" = "JIT could not be enabled on your device.";
+"login.jit.fail.description" = "No integrations could be used to automatically enable JIT on your device, and it must now be enabled manually. Errors have been logged to latestlog.txt.";
+"login.jit.fail.description_unsupported" = "An unsupported installation method has been detected. Please reinstall using one of supported methods.";
+
+// Login buttons
+"login.menu.sendlogs" = "Send your logs";
+"login.option.add" = "Add account";
+"login.option.select" = "Select account";
+"login.option.demo" = "Demo account";
+"login.option.microsoft" = "Microsoft account";
+"login.option.local" = "Local account";
+
+"login.warn.title.legacy_device" = "The next release of Amethyst will not be compatible with this device.";
+"login.warn.message.legacy_device" = "To run the next major release, a device capable of running iOS 14 is required.";
+"login.warn.title.legacy_ios" = "The next release of Amethyst will require a system update.";
+"login.warn.message.legacy_ios" = "To run the next major release, this device needs to be running iOS 14 or later.";
+"login.warn.title.limited_ram" = "This device has a limited amount of memory available.";
+"login.warn.message.limited_ram" = "We recommend leaving auto RAM enabled to prevent instability and performance issues.";
+"login.warn.title.ios19_jitdead" = "Amethyst is not supported on iOS 26 or later.";
+"login.warn.message.ios19_jitdead" = "Due to changes in iOS that inhibit the ability to enable JIT, Amethyst cannot work in its current state and requires heavy research to find a new path forward.\n\nPressing OK will close the app.";
+
+"login.warn.title.demomode" = "Your account is Demo";
+"login.warn.message.demomode" = "As a replacement to offline and local mode, demo mode will allow you to sign into a Microsoft account that does not own the game and play the Java Edition trial, introduced in 1.3.1 and newer versions. Older versions contain the full game, as the official launcher does not place these restrictions. See our website to learn more about this transition from offline mode.";
+
+"login.warn.title.localmode" = "Offline mode is now Local mode.";
+"login.warn.message.localmode" = "You can continue to play installed versions, but you can no longer download Minecraft without a paid account. No support will be provided for issues with local accounts, or other means of acquiring Minecraft.";
+
+"login.msa.error.xsts.noxboxacc" = "An Xbox profile is not registered for this Microsoft account. Please make sure that you have made an Xbox profile.\nError code: 2148916233";
+"login.msa.error.xsts.noxbox" = "Xbox Live is currently unavailable in your country.\nError code: 2148916235";
+"login.msa.error.xsts.krverify" = "Your account needs to be verified by your parents before you can continue.\nError code: 2148916236 or 2148916237.";
+"login.msa.error.xsts.underage" = "Your account needs to be linked to a parent account before you can continue.\nError code: 2148916238";
+
+"login.msa.progress.acquireAccessToken" = "(1/5) Acquiring the Access token";
+"login.msa.progress.acquireXBLToken" = "(2/5) Acquiring the Xbox Live token";
+"login.msa.progress.acquireXSTS" = "Acquiring XSTS";
+"login.msa.progress.acquireXboxProfile" = "(3/5) Acquiring the Xbox profile";
+"login.msa.progress.acquireMCToken" = "(4/5) Acquiring the Minecraft token";
+"login.msa.progress.checkMCProfile" = "(5/5) Checking the Minecraft profile";
+
+"News" = "News";
+"Profiles" = "Profiles";
+"Settings" = "Settings";
+
+"preference.section.general" = "General Settings";
+"preference.section.video" = "Video and Audio Settings";
+"preference.section.footer.video" = "Auto renderer allows Amethyst to choose the best option based on Minecraft version. Decreasing resolution reduces GPU workload for better performance.";
+"preference.section.control" = "Control customization";
+"preference.section.debug" = "UI Debugging settings";
+"preference.section.footer.debug" = "You may need to restart the launcher for changes to take effect.";
+//"preference.section.footer.control" = "";
+"preference.section.java" = "Java Tweaks";
+//"preference.section.footer.java" = "";
+
+"preference.title.confirm" = "Are you sure?";
+
+"preference.title.game_directory" = "Game directory";
+"preference.title.confirm.delete_game_directory" = "The instance %@ will be deleted forever and cannot be restored.";
+"preference.multidir.add_directory" = "add game directory";
+
+"preference.title.check_sha" = "Check files after downloading";
+"preference.detail.check_sha" = "This option forces launcher to check the file hash if it's available. Prevents broken downloads.";
+"preference.title.cosmetica" = "Cosmetica Capes";
+"preference.detail.cosmetica" = "Enable capes from Cosmetica (previously Arc). For more information please visit https://cosmetica.cc. Requires OptiFine";
+"preference.title.debug_logging" = "Debug logging";
+"preference.detail.debug_logging" = "Logs internal settings and actions to latestlog.txt. This helps the developers find issues easier, but Minecraft may run slower as the logs will be written to more often.";
+"preference.title.appicon" = "Set app icon";
+"preference.detail.appicon" = "Allows you to choose between different Home Screen icons for Amethyst.";
+"preference.title.appicon-default" = "Familiar Amethyst light";
+"preference.title.appicon-dark" = "Familiar Amethyst dark";
+"preference.title.appicon-development" = "Penciled Development";
+"preference.title.hidden_sidebar" = "Hide main menu sidebar by default";
+"preference.detail.hidden_sidebar" = "Allows you to hide the sidebar on the main menu by default and when rotating.";
+
+"preference.title.reset_warnings" = "Reset all warnings";
+"preference.title.done.reset_warnings" = "All warnings have been reset.";
+
+"preference.title.reset_settings" = "Reset all settings";
+"preference.title.confirm.reset_settings" = "This will remove all of your custom preferences, including resolution, button size, and Java arguments.";
+"preference.title.done.reset_settings" = "All of the default settings have been restored.";
+
+"preference.title.erase_demo_data" = "Erase Demo game data";
+"preference.title.confirm.erase_demo_data" = "This will erase all Demo game versions and data used for Demo accounts.";
+"preference.title.done.erase_demo_data" = "All of the Demo game data has been erased.";
+
+"preference.title.renderer" = "Renderer";
+
+"preference.title.renderer.release.auto" = "Auto";
+"preference.title.renderer.release.gl4es" = "holy gl4es";
+"preference.title.renderer.release.angle" = "ANGLE";
+"preference.title.renderer.release.mg" = "MobileGlues";
+"preference.title.renderer.release.zink" = "Zink";
+
+"preference.title.renderer.debug.auto" = "Auto: gl4es or ANGLE";
+"preference.title.renderer.debug.gl4es" = "holy gl4es - exports OpenGL 2.1";
+"preference.title.renderer.debug.angle" = "ANGLE (1.17+) - exports OpenGL 3.2 (Core Profile, limited)";
+"preference.title.renderer.debug.mg" = "MobileGlues (1.17+) - exports OpenGL 4.0, EXPERIMENTAL";
+"preference.title.renderer.debug.zink" = "Zink (Mesa 21.0) - exports OpenGL 4.1";
+
+"preference.detail.renderer" = "Change the OpenGL render engine to use. Zink is temporarily disabled on iOS 16 and later to diagnose issues.";
+
+"preference.title.resolution" = "Resolution (%)";
+"preference.detail.resolution" = "Allows you to decrease the game resolution.";
+"preference.title.max_framerate" = "Maximum framerate";
+"preference.detail.max_framerate" = "Allows you to limit the game framerate to 60FPS on ProMotion displays.";
+
+"preference.title.performance_hud" = "Show Performance HUD";
+"preference.detail.performance_hud" = "When available, show the performance monitoring overlay.";
+
+"preference.title.fullscreen_airplay" = "Fullscreen AirPlay";
+"preference.detail.fullscreen_airplay" = "Allows presenting fullscreen game window on the external display rather than mirroring everything on screen.";
+"preference.title.silence_other_audio" = "Pause audio when game opens";
+"preference.detail.silence_other_audio" = "Enable to allow Amethyst to pause audio from other apps, such as Music, when launching the game.";
+"preference.title.silence_with_switch" = "Disable audio with silent switch";
+"preference.detail.silence_with_switch" = "Enable to disable audio when Silent Mode is on. Headphones and external speakers are not affected.";
+"preference.title.allow_microphone" = "Allow microphone input";
+"preference.detail.allow_microphone" = "Enable this only if you are using voice chat mod. Silent switch option will be ignored, and audio quality from other apps will be affected.";
+"preference.title.default_gamepad_ctrl" = "Controller configuration";
+"preference.title.hardware_hide" = "Hide controls when hardware is connected";
+"preference.detail.hardware_hide" = "Enable the behaviour of automatically disabling the on-screen control overlay when a mouse or game controller is connected.";
+"preference.title.recording_hide" = "Hide controls from screen recording";
+"preference.detail.recording_hide" = "Hides controls from screenshot and screen recording while they remain visible on the screen.";
+"preference.title.gesture_mouse" = "Mouse gestures";
+"preference.detail.gesture_mouse" = "Enables gestures, such as tap to place block, hold to break block, scrolling with 2 fingers";
+"preference.title.gesture_hotbar" = "Hotbar gestures";
+"preference.detail.gesture_hotbar" = "Enables gestures, such as touch the hotbar slot, swap items between hand, throw items";
+"preference.title.disable_haptics" = "Disable on-screen haptics";
+"preference.title.press_duration" = "Long-press duration (ms)";
+"preference.detail.press_duration" = "Trigger press duration for destroying blocks and dropping items.";
+"preference.title.button_scale" = "On-screen button scale (%)";
+"preference.detail.button_scale" = "Upscale them if buttons are too small, usually needed for iPad users.";
+"preference.title.mouse_scale" = "Mouse scaling (%)";
+"preference.detail.mouse_scale" = "Change the size of the virtual mouse";
+"preference.title.mouse_speed" = "Mouse speed (%)";
+"preference.detail.mouse_speed" = "Change the speed of the virtual mouse";
+"preference.title.virtmouse_enable" = "Virtual mouse";
+"preference.detail.virtmouse_enable" = "Enable this option to start with virtual mouse on";
+"preference.title.slideable_hotbar" = "Slideable hotbar";
+"preference.detail.slideable_hotbar" = "Make the hotbar slideable like the mouse wheel";
+
+"preference.title.gyroscope_enable" = "Enable gyroscope controls";
+"preference.detail.gyroscope_enable" = "Enabling this will allow you to turn in game by turning your device";
+"preference.title.gyroscope_invert_x_axis" = "Invert gyroscope left and right";
+"preference.detail.gyroscope_invert_x_axis" = "Inverts the X-axis of the gyroscope";
+"preference.title.gyroscope_sensitivity" = "Gyroscope controls sensitivity";
+"preference.detail.gyroscope_sensitivity" = "Adjust the sensitivity of gyroscope controls";
+
+"preference.title.manage_runtime" = "Manage runtimes";
+"preference.title.confirm.delete_runtime" = "%@ will be deleted";
+"preference.manage_runtime.header.default" = "Preferred Java version";
+"preference.manage_runtime.default.1165" = "1.16.5 and older";
+"preference.manage_runtime.default.117" = "1.17 and newer";
+"preference.manage_runtime.footer.default" = "Minecraft 1.16.5 and older may run with a newer Java version, however compatibility with mods is not guaranteed. External runtimes can be placed in the “java_runtimes” folder. Changing Java version for “Execute .jar” only takes effect if the installer does not expect a newer Java version.";
+"preference.manage_runtime.footer.java8" = "This is the default version for Minecraft 1.16.5 and older.";
+"preference.manage_runtime.footer.java17" = "This is the default version for Minecraft 1.17 and newer.";
+"preference.manage_runtime.header.invalid" = "Invalid runtimes";
+
+"preference.title.java_args" = "JVM Launch arguments";
+"preference.detail.java_args" = "Pass arguments to Java when launching Minecraft. Be careful, this can make the game crash if modified incorrectly.";
+"preference.placeholder.java_args" = "Specify arguments...";
+"preference.title.env_variables" = "Environment variables";
+"preference.detail.env_variables" = "Set custom environment variables when launching Minecraft. Be careful, this can make the game crash if modified incorrectly.";
+"preference.placeholder.env_variables" = "Specify variables...";
+"preference.title.auto_ram" = "Auto RAM";
+"preference.detail.auto_ram" = "Enables automatic RAM adjuster";
+"preference.warn.auto_ram" = "Disabling this option on an unjailbroken device can create instability if altered. Proceed with caution.";
+"preference.title.allocated_memory" = "Memory allocation (MB)";
+"preference.detail.allocated_memory" = "Controls how much memory is given to Minecraft";
+"preference.warn.allocated_memory" = "This is more than fits under the memory limit iOS gives this app. The game may be closed by iOS while loading or playing. Lower it if that happens.";
+"preference.title.custom_env" = "Environment variables";
+"preference.detail.custom_env" = "This option is under construction. Create and edit custom_env.txt in the meantime.";
+
+"preference.title.debug_always_attached_jit" = "Keep attached to StikDebug";
+"preference.detail.debug_always_attached_jit" = "Enable this if your mods require loading .dylib at runtime. When this is on, StikDebug's PiP should not be closed during gameplay.";
+"preference.title.debug_skip_wait_jit" = "Skip \"Waiting for JIT\" dialog";
+"preference.detail.debug_skip_wait_jit" = "This does not allow you to launch without JIT, instead this skips debugger check, because check fails on certain jailbreaks.";
+"preference.title.debug_ipad_ui" = "Unlock iPadOS UI";
+"preference.detail.debug_ipad_ui" = "Unlock iPad-exclusive UI (alert, keyboard, etc.) if enabled or iPhone UI if disabled.";
+"preference.title.debug_auto_correction" = "Auto correction";
+"preference.detail.debug_auto_correction" = "Enable auto correction when typing text in game.";
+"preference.title.debug_hide_home_indicator" = "Hide home indicator";
+"preference.detail.debug_hide_home_indicator" = "This will disable home indicator locking. You will need to use Guided Access to hide and lock home indicator at the same time.";
+
+"preference.profile.title.name" = "Name";
+"preference.profile.title.loader_type" = "Loader type";
+"preference.profile.title.loader_vendor" = "Loader vendor";
+"preference.profile.title.loader_version" = "Loader version";
+"preference.profile.title.version" = "Version";
+"preference.profile.title.version_type" = "Version type";
+"preference.profile.title.default_touch_control" = "Touch controls";
+"preference.profile.title.default_gamepad_control" = "Gamepad controls";
+
+"profile.error.name_exists" = "A profile with that name already exists. Please use another name.";
+"profile.section.instance" = "Game Instance settings";
+"profile.section.profiles" = "Profiles in this instance";
+"profile.title.create" = "Create new profile";
+"profile.title.separate_preference" = "Isolate settings";
+"profile.detail.separate_preference" = "Enable this option to isolate any changes made in settings. Doing a Reset will restore to global settings instead of default settings.";
+"profile.title.install_fabric_quilt" = "Install Fabric/Quilt";
+
+"controller_configurator.title.current" = "Gamepad configuration file";
+"controller_configurator.title.type.xbox" = "Xbox";
+"controller_configurator.title.type.playstation" = "PlayStation";
+
+"controller_configurator.xbox.title.bumper_left" = "Left bumper";
+"controller_configurator.xbox.title.bumper_right" = "Right bumper";
+"controller_configurator.xbox.title.trigger_left" = "Left trigger";
+"controller_configurator.xbox.title.trigger_right" = "Right trigger";
+"controller_configurator.xbox.title.named_back" = "Guide";
+"controller_configurator.xbox.title.named_start" = "Menu";
+"controller_configurator.xbox.title.named_a" = "A";
+"controller_configurator.xbox.title.named_b" = "B";
+"controller_configurator.xbox.title.named_x" = "X";
+"controller_configurator.xbox.title.named_y" = "Y";
+"controller_configurator.xbox.title.dpad_up" = "Up";
+"controller_configurator.xbox.title.dpad_down" = "Down";
+"controller_configurator.xbox.title.dpad_left" = "Left";
+"controller_configurator.xbox.title.dpad_right" = "Right";
+"controller_configurator.xbox.title.thumb_left" = "Left thumbstick click";
+"controller_configurator.xbox.title.thumb_right" = "Right thumbstick click";
+
+"controller_configurator.playstation.title.bumper_left" = "L1";
+"controller_configurator.playstation.title.bumper_right" = "R1";
+"controller_configurator.playstation.title.trigger_left" = "L2";
+"controller_configurator.playstation.title.trigger_right" = "R2";
+"controller_configurator.playstation.title.named_back" = "Select";
+"controller_configurator.playstation.title.named_start" = "Start";
+"controller_configurator.playstation.title.named_a" = "Cross";
+"controller_configurator.playstation.title.named_b" = "Circle";
+"controller_configurator.playstation.title.named_x" = "Square";
+"controller_configurator.playstation.title.named_y" = "Triangle";
+"controller_configurator.playstation.title.dpad_up" = "Up";
+"controller_configurator.playstation.title.dpad_down" = "Down";
+"controller_configurator.playstation.title.dpad_left" = "Left";
+"controller_configurator.playstation.title.dpad_right" = "Right";
+"controller_configurator.playstation.title.thumb_left" = "L3";
+"controller_configurator.playstation.title.thumb_right" = "R3";
+
+"controller_configurator.section.config_files" = "Current configuration file";
+"controller_configurator.section.game_mappings" = "Game mappings";
+"controller_configurator.section.footer.game_mappings" = "Bindings when the mouse is locked in game.";
+"controller_configurator.section.menu_mappings" = "Menu mappings";
+"controller_configurator.section.footer.menu_mappings" = "Bindings when the mouse is not locked, such as on the title screen or in the pause menu.";
+"controller_configurator.section.controller_style" = "Controller type";
+"controller_configurator.section.footer.controller_style" = "Show different controller button names in this configurator.";
+
+/* BowCobble Launcher */
+"coco.account.hint" = "There are two separate account types. LOCAL: just your character name, created and saved on this device right away, no Microsoft needed; the app downloads Minecraft and the BowCobble pack, for singleplayer and online-mode=false servers such as BowCobble VN. MICROSOFT: official sign-in. Under the Minecraft EULA, players need to own Minecraft: Java Edition.";
+"coco.account.error.local_download" = "Official Minecraft files are missing and no Microsoft account that owns Minecraft: Java Edition is verified on this device. Your Local account is kept.";
+"coco.pack.error.manifest" = "Could not download the BowCobble VN file list. Check your internet connection (Wi-Fi is recommended for the first download, about 500 MB) and try again.";
+"coco.account.option.local" = "PLAY WITH A LOCAL ACCOUNT";
+"coco.account.option.microsoft" = "SIGN IN WITH MICROSOFT";
+"coco.account.error.name_chars" = "Use 3-16 characters: letters A-Z, digits and underscore (_) only.";
+"coco.account.error.exists" = "An account with this name already exists.";
+"preference.title.quality_preset" = "Performance preset";
+"preference.detail.quality_preset" = "Low: 50% resolution, 30 FPS cap, short view distance, fewer effects (best for old or hot devices). Balanced: 75%, 60 FPS. High: full resolution, 120 FPS on ProMotion. Custom keeps your own values. Game options are written on the next launch; you can still change them in the game.";
+"coco.preset.low" = "Low";
+"coco.preset.balanced" = "Balanced";
+"coco.preset.high" = "High";
+"coco.preset.custom" = "Custom";
+"preference.title.memory_status" = "Device memory";
+"preference.title.memory_recommended" = "Use recommended memory";
+"coco.memory.status" = "RAM %.1f GB · iOS limit for this app %@ · Increased Memory Limit: %@\nJava heap %.1f GB · recommended %d MB · safe up to %d MB";
+"coco.memory.entitlement.on" = "enabled";
+"coco.memory.entitlement.off" = "not enabled";
+"coco.memory.recommended" = "%d MB for the BowCobble pack on this device";
+"coco.memory.selected" = "%d MB (%.2f GB) given to Java";
+"coco.memory.too_high" = "Above the safe value: iOS may close the game when memory runs out.";
+"coco.memory.help.on" = "This copy is signed with the Increased Memory Limit entitlement, so iOS lets it use more memory. Keep the Java heap at or below the safe value shown; the rest is needed by Minecraft's native code and graphics.";
+"coco.memory.help.off" = "This copy is NOT signed with the Increased Memory Limit entitlement, so iOS keeps this app at a lower memory limit. The app cannot turn it on by itself: it depends on how the app was signed. Installed with SideStore: use the GetMoreRam app (github.com/hugeBlack/GetMoreRam), sign in with the same Apple ID, App IDs > BowCobble Launcher > Add Increased Memory Limit, then reinstall BowCobble Launcher from SideStore. Or install with iloader 2.4.1 or newer (Import IPA). Until then, keep the Java heap at or below the safe value.";
+"coco.jit.slow" = "JIT is still not enabled. Check that LocalDevVPN is connected (Wi-Fi on), then open StikDebug and enable JIT for BowCobble Launcher. You can also tap Cancel and press Play again.";
+"coco.jit.timeout" = "Stopped waiting for JIT after 10 minutes. Connect LocalDevVPN, open StikDebug, then press Play again.";
+"coco.autolocal.title" = "Minecraft is downloaded";
+"coco.autolocal.message" = "You can now play with a Local account. Enter your BowCobble VN character name (3-16 characters). If it is the same as your Microsoft name, the Microsoft account is turned into a Local account and signed out of this app.";
+"coco.autolocal.switch" = "Switch to Local";
+"coco.autolocal.keep" = "Keep Microsoft";
+"coco.autolocal.failed" = "Could not create the Local account. The game will start with your Microsoft account.";
+"coco.home.eyebrow" = "BOWCOBBLE VN · 1.21.1";
+"coco.home.title" = "Catch the whole\nPokémon world";
+"coco.home.subtitle" = "Mobile Lite (99 mods + 5D/6D UI) for iPhone and iPad.";
+"coco.home.name_label" = "In-game name";
+"coco.home.name_hint" = "Enter a name (3–16 characters)";
+"coco.home.name_saved" = "✓ Saved account";
+"coco.home.play" = "PLAY";
+"coco.home.status_checking" = "Checking the server…";
+"coco.home.status_online" = "%d online";
+"coco.home.status_offline" = "Offline";
+"coco.home.meta" = "Launcher %@ · RAM %ld MB";
+"coco.home.rail.discord" = "Discord";
+"coco.home.rail.controls" = "Controls";
+"coco.home.rail.folder" = "Folder";
+"coco.home.rail.guide" = "Guide";
+"coco.home.rail.settings" = "Settings";
+"coco.home.folder_path" = "Open the Files app › On My iPhone › BowCobble Launcher. Game folder:\n%@";
+"coco.home.busy.prepare" = "Getting the game ready…";
+"coco.home.busy.download" = "Downloading Minecraft and the BowCobble pack";
+"coco.home.busy.login" = "Signing in to Microsoft…";
+"coco.home.error.title" = "Can't start the game";
+"coco.home.error.profile" = "The BowCobble VN profile is missing. Please reopen the app.";
+"coco.home.error.account" = "Could not create an account with this name. Try again or use another name.";
+"coco.home.error.versions" = "Could not get the Minecraft version list. Check your connection and press PLAY again.";
+"coco.home.first.title" = "Minecraft files needed to play";
+"coco.home.first.message" = "Local account \"%@\" was created and saved on this device, no Microsoft needed. Mojang's Minecraft files are not here yet: they can only be downloaded when a Microsoft account that OWNS Minecraft: Java Edition is verified on this device. You still play as \"%@\" (Local).";
+"coco.home.first.message_noname" = "Mojang's Minecraft files are not on this device yet: they can only be downloaded when a Microsoft account that OWNS Minecraft: Java Edition is verified on this device. Your Local account keeps your name.";
+"coco.home.first.login" = "VERIFY WITH MICROSOFT (adds an account, Local stays)";
+"coco.home.first.buy" = "No Minecraft: Java Edition yet? Buy it on minecraft.net";
+"coco.home.first.later" = "Later";
+"coco.home.demo.title" = "This account doesn't own Minecraft";
+"coco.home.demo.message" = "This Microsoft account doesn't own Minecraft: Java Edition, so the game can't be downloaded. Please sign in with an account that owns it.";
+"coco.home.nojit.title" = "JIT can't be enabled for this install";
+"coco.home.nojit.message" = "Minecraft needs JIT. Copies installed with ESign, KSign or an enterprise certificate don't have that permission. Reinstall BowCobble Launcher with SideStore or iloader, then enable JIT with StikDebug (see Guide).";
+"coco.settings.title" = "Settings";
+"coco.settings.close" = "Close";
+"coco.settings.ram" = "Game memory";
+"coco.settings.ram_note" = "Device %.1f GB RAM · iOS allows this app %@ · recommended %d MB";
+"coco.settings.ram_entitlement_on" = "Increased Memory Limit: enabled";
+"coco.settings.ram_entitlement_off" = "Increased Memory Limit: not enabled · tap to see how to enable it";
+"coco.settings.resolution" = "Resolution";
+"coco.settings.resolution_note" = "Lower it for more FPS and a cooler device";
+"coco.settings.preset" = "Performance preset";
+"coco.settings.preset_note.low" = "Low: 50% resolution, 30 FPS cap, view distance 4, fewer effects. For old or hot devices. Game options are written on the next PLAY.";
+"coco.settings.preset_note.balanced" = "Balanced: 75% resolution, 60 FPS, view distance 6. Game options are written on the next PLAY.";
+"coco.settings.preset_note.high" = "High: full resolution, up to 120 FPS, view distance 10. For recent devices; warmer and uses more battery.";
+"coco.settings.preset_note.custom" = "Custom: your own values. Pick Low, Balanced or High to reset them.";
+"coco.settings.renderer" = "Renderer";
+"coco.settings.renderer_auto" = "Auto";
+"coco.settings.renderer_note" = "Auto (MobileGlues) works on most devices. If the picture looks wrong, try ANGLE; Zink is for recent devices only.";
+"coco.settings.fps" = "120 Hz screen";
+"coco.settings.fps_note" = "120 Hz is smoother on ProMotion screens but warmer and uses more battery.";
+"coco.settings.controls" = "Edit the touch layout";
+"coco.settings.folder" = "Open the game folder";
+"coco.settings.sidemods" = "Your own mods (SideMods)";
+"coco.settings.sidemods_note" = "Put your own mod .jar files in this folder (Files app). The launcher never removes them and nobody else has to download them. Client mods for Fabric 1.21.1 only; if one breaks the game, take it out and press Play again.";
+"coco.settings.send_log" = "Send the error log to the admins";
+"coco.settings.advanced" = "Advanced settings (Amethyst)";
+"coco.settings.no_log" = "No log yet. Press PLAY once, then send it.";
+"coco.settings.about" = "BowCobble Launcher iOS %@ · GPL-3.0";
+"coco.settings.verify" = "Check all files again";
+"coco.settings.verify_done" = "✓ All files will be checked on the next PLAY";
+"preference.title.coco_home_ui" = "BowCobble interface";
+"preference.detail.coco_home_ui" = "Turn off to use the full Amethyst interface (accounts, profiles, game folders).";
+"coco.settings.ram_note_nolimit" = "Device %.1f GB RAM · recommended %d MB";
+"coco.memory.capped" = "This install has no increased memory permission, so Java can use at most %d MB (iOS closes the game above that).";
+"coco.memory.lowered.title" = "Java memory lowered";
+"coco.memory.lowered" = "This install is not signed with the Increased Memory Limit permission, so iOS only gives the app about %@. Java memory was lowered from %d MB to %d MB so the game is not closed while it runs. Turn the permission on with the GetMoreRam app (github.com/hugeBlack/GetMoreRam) and reinstall from SideStore, or install with iloader 2.4.1 or later (Import IPA).";
+"coco.mg.title" = "Advanced graphics (MobileGlues)";
+"coco.mg.note" = "Only for the Auto renderer (MobileGlues); applies from the next PLAY. The defaults are the setup that runs best on iPhone. If the picture breaks or the game crashes after a change, tap Reset.";
+"coco.mg.reset_all" = "Reset advanced graphics";
+"coco.mg.reset_all_message" = "Set every MobileGlues option back to the BowCobble Launcher default.";
+"coco.mg.default_suffix" = " (default)";
+"coco.mg.cancel" = "Cancel";
+"coco.mg.val.on" = "On";
+"coco.mg.val.off" = "Off";
+"coco.mg.opt.no_error" = "Ignore shader errors";
+"coco.mg.opt.ext_timer_query" = "Timer Query extension";
+"coco.mg.opt.ext_compute_shader" = "Compute Shader extension";
+"coco.mg.opt.ext_dsa" = "Direct State Access";
+"coco.mg.opt.ext_gl43" = "OpenGL 4.3 extensions";
+"coco.mg.opt.glsl_cache_mb" = "GLSL cache";
+"coco.mg.opt.multidraw_mode" = "Multidraw mode";
+"coco.mg.opt.angle_depth_fix" = "ANGLE depth clear fix";
+"coco.mg.opt.gl_version" = "OpenGL version";
+"coco.mg.opt.fsr1" = "FSR 1.0 upscaling";
+"coco.mg.help.no_error" = "Skip errors while translating shaders instead of stopping. Higher levels let unusual mods/shaders run but may cause visual glitches.";
+"coco.mg.help.ext_timer_query" = "Tell the game GL_ARB_timer_query is available (GPU timing). Most mods do not need it.";
+"coco.mg.help.ext_compute_shader" = "Tell the game compute shaders are available. Only when a mod/shader needs it; may crash.";
+"coco.mg.help.ext_dsa" = "Tell the game Direct State Access is available. Off is usually more stable on iPhone.";
+"coco.mg.help.ext_gl43" = "Tell the game OpenGL 4.3 is available. Only when a mod needs it; may cause visual glitches.";
+"coco.mg.help.glsl_cache_mb" = "Space for translated shaders, so the game loads faster and stutters less next time.";
+"coco.mg.help.multidraw_mode" = "How MobileGlues batches draw calls. If the picture breaks, try DrawElements.";
+"coco.mg.help.angle_depth_fix" = "Workaround for the ANGLE depth clear bug (flickering, missing blocks). Only try it if you see that bug.";
+"coco.mg.help.gl_version" = "OpenGL version reported to the game. Default is 4.0.";
+"coco.mg.help.fsr1" = "Render at a lower resolution and upscale with AMD FSR 1.0: lighter, but blurrier.";
+"coco.mg.no_error.1" = "Off";
+"coco.mg.no_error.2" = "Level 1 (partial)";
+"coco.mg.no_error.3" = "Level 2 (full)";
+"coco.mg.multidraw_mode.0" = "Auto";
+"coco.mg.multidraw_mode.1" = "Indirect";
+"coco.mg.multidraw_mode.2" = "Unroll (BaseVertex)";
+"coco.mg.multidraw_mode.4" = "DrawElements (most compatible)";
+"coco.mg.angle_depth_fix.0" = "Off";
+"coco.mg.angle_depth_fix.1" = "Mode 1";
+"coco.mg.angle_depth_fix.2" = "Mode 2";
+"coco.mg.gl_version.0" = "Default (OpenGL 4.0)";
+"coco.mg.fsr1.0" = "Off";
+"coco.mg.fsr1.1" = "Ultra quality";
+"coco.mg.fsr1.2" = "Quality";
+"coco.mg.fsr1.3" = "Balanced";
+"coco.mg.fsr1.4" = "Performance";
+"coco.update.title" = "New BowCobble Launcher available";
+"coco.update.message" = "Version %@ (build %ld) is out, you have %@ (build %@). iOS cannot update the app by itself: installed with SideStore, tap Update with SideStore; installed with iloader/ESign, open the IPA page and install over it. Data, worlds and accounts are kept.";
+"coco.update.sidestore" = "Update with SideStore";
+"coco.update.page" = "Open the IPA page";
+"coco.update.later" = "Later";
+"coco.memory.over_safe" = "Allow above the safe maximum: %@";
+"coco.memory.over_safe_title" = "Allow above the safe maximum?";
+"coco.memory.over_safe_warning" = "This install has no increased memory limit, so the safe maximum is %d MB. Above it, iOS is likely to close the game while loading or joining a world. At your own risk. Turning on the increased memory limit with the GetMoreRam app (github.com/hugeBlack/GetMoreRam) and reinstalling from SideStore makes this unnecessary.";
+"coco.memory.over_safe_enable" = "Allow (at my own risk)";
+"coco.memory.mf_dynamic" = "Load models on demand (saves RAM): %@";
+"coco.memory.vm_error" = "iOS could not give Java a single block of memory, even at %d MB. Fully close BowCobble Launcher (swipe it away in the app switcher) and open it again, or restart the iPhone, then tap PLAY again.";
+"coco.unlock.row" = "Unlock RAM (enable Increased Memory Limit)";
+"coco.unlock.title" = "Unlock RAM";
+"coco.unlock.message" = "BowCobble needs the RAM unlock (enough RAM for the BowCobble pack) to play. Sign in with the SAME Apple ID that installed BowCobble Launcher (SideStore). BowCobble Launcher enables the Increased Memory Limit capability for this app on that account, then you refresh/reinstall BowCobble Launcher in SideStore. The password is only sent to Apple and is not saved.\n\nBased on the idea of GetMoreRam (hugeBlack) and the isideload library (nab138, MIT).";
+"coco.unlock.appleid" = "Apple ID (email)";
+"coco.unlock.password" = "Apple ID password";
+"coco.unlock.start" = "Unlock";
+"coco.unlock.cancel" = "Cancel";
+"coco.unlock.retry" = "Try again";
+"coco.unlock.step.login" = "Signing in to the Apple ID...";
+"coco.unlock.step.teams" = "Opening the developer account...";
+"coco.unlock.step.appids" = "Looking for BowCobble Launcher's App ID...";
+"coco.unlock.step.enable" = "Enabling Increased Memory Limit...";
+"coco.unlock.2fa.title" = "Apple verification code";
+"coco.unlock.2fa.devices" = "Enter the 6 digit code Apple sent to your Apple devices.";
+"coco.unlock.2fa.sms" = "Enter the 6 digit code Apple sent by SMS to %@.";
+"coco.unlock.2fa.submit" = "Submit";
+"coco.unlock.2fa.devices_button" = "Send code to devices";
+"coco.unlock.2fa.sms_button" = "Send SMS to %@";
+"coco.unlock.done.title" = "Increased Memory Limit enabled";
+"coco.unlock.done.message" = "Last step, pick one of two ways for SideStore to sign BowCobble Launcher again (app data and game are kept; LocalDevVPN must be on):
+1. REINSTALL WITH SIDESTORE: opens SideStore and installs over the current copy.
+2. REFRESH IN SIDESTORE: open SideStore › My Apps › tap Refresh on BowCobble Launcher.
+Then open BowCobble Launcher again: RAM can be set high enough for BowCobble (the first log line says increased-memory-limit: YES). If you installed with iloader, reinstall the IPA with iloader.";
+"coco.unlock.refresh_sidestore" = "REFRESH IN SIDESTORE";
+"coco.unlock.open_sidestore" = "REINSTALL WITH SIDESTORE";
+"coco.unlock.error.title" = "Could not unlock";
+"coco.unlock.error.noappid" = "App ID %@ was not found on this Apple ID. Sign in with the Apple ID that SideStore used to install BowCobble Launcher.";
+"coco.unlock.error.noteam" = "This Apple ID has no developer team yet. Install BowCobble Launcher with SideStore using this Apple ID first.";
+"coco.unlock.error.login" = "Could not sign in to the Apple ID (wrong password or code, or cancelled).\n\n%@";
+"coco.unlock.error.other" = "Something went wrong talking to Apple. Try again in a few minutes.\n\n%@";
+"coco.home.retry" = "RETRY";
+"coco.install.blocked.title" = "Minecraft files needed to play";
+"coco.install.blocked.message" = "Minecraft %1$@ can't start yet because one step is blocked:\n%2$@\n\nLocal account \"%3$@\" is kept and is not switched to Microsoft. Everything that isn't blocked has been prepared. Signing in with Microsoft (owner) only verifies the Mojang file download; you still play as \"%3$@\".";
+"coco.install.group.java" = "Java 21";
+"coco.install.group.fabric" = "Fabric and other non-Mojang libraries";
+"coco.install.group.metadata" = "Minecraft version information";
+"coco.install.group.libraries" = "Minecraft libraries + client";
+"coco.install.group.assets" = "Minecraft assets";
+"coco.install.group.cocopack" = "BowCobble pack";
+"coco.install.state.READY" = "ready";
+"coco.install.state.BLOCKED" = "BLOCKED";
+"coco.install.state.WAITING" = "not done yet";
+"coco.install.state.FAILED" = "FAILED";
+"coco.install.state.NOT_NEEDED" = "not needed";
+"coco.install.counts" = " — %1$lu/%2$lu files valid, %3$lu just downloaded";
+"coco.install.waiting_for" = " — needs %@ first";
+"coco.install.reason.no_owner" = "official Mojang file; no Microsoft account that owns Minecraft: Java Edition is verified on this device";
+"coco.install.reason.no_java" = "the Java 21 runtime bundled with the app is missing; please reinstall BowCobble Launcher";
+"coco.install.detail.pack_offline" = "couldn't check for updates, using the installed pack";
+"coco.install.failed.message" = "Not ready yet:\n%@\n\nFiles already downloaded and verified are kept; RETRY only fetches what is missing.";
+"coco.ram.min.title" = "Not enough RAM for BowCobble";
+"coco.ram.min.message" = "The game is set to %1$d MB of RAM. On this device the BowCobble pack needs at least %2$d MB to play; for smooth play use %3$d MB or more. Raise it in Settings › RAM (safe maximum on this device: %4$d MB).";
+"coco.ram.min.message_locked" = "The game is set to %1$d MB of RAM. On this device the BowCobble pack needs at least %2$d MB to play; for smooth play use %3$d MB or more. This install has no increased memory limit, so iOS only allows about %4$d MB: tap UNLOCK RAM, then reinstall or Refresh in SideStore, then set the RAM again in Settings.";
+"coco.ram.min.unlock" = "UNLOCK RAM";
+"coco.ram.min.settings" = "Open RAM settings";
+"coco.settings.recording_hide" = "Buttons in screenshots/recordings: %@";
+"coco.settings.recording_hide.hidden" = "Hidden";
+"coco.settings.recording_hide.shown" = "Shown";
+"coco.settings.recording_hide_note" = "Hidden: screenshots, screen recordings and livestreams show only the game, without buttons (they stay visible on screen to tap). Shown: buttons appear in pictures and videos, handy for bug reports or guides.";

@@ -1,0 +1,146 @@
+name: Build BowCobble Launcher iOS
+
+# Builds the unsigned BowCobble Launcher iOS IPA on a GitHub-hosted macOS runner (free for public GPL-3.0 repos).
+# ldid embeds entitlements (get-task-allow, increased-memory-limit, extended-virtual-addressing) so SideStore
+# re-signs the IPA with the player's own Apple ID upon installation.
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [ published ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build BowCobble iOS IPA
+    runs-on: macos-26
+    timeout-minutes: 120
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          echo "iPhoneOS SDK: $(xcrun --sdk iphoneos --show-sdk-version)"
+          cmake --version | head -n 1
+          sysctl -n hw.ncpu
+
+      - name: Lint Info.plist and Localizable.strings
+        run: plutil -lint Natives/Info.plist Natives/resources/en.lproj/Localizable.strings Natives/resources/vi.lproj/Localizable.strings
+
+      - name: Install ldid and GNU make
+        run: |
+          brew install ldid make
+          command -v ldid gmake
+
+      - name: Set up JDK 8 (Java part of the launcher)
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+
+      - name: Rust for iOS (cocoram)
+        run: rustup target add aarch64-apple-ios
+
+      - name: Build IPA
+        run: gmake -j"$(sysctl -n hw.ncpu)" package PLATFORM=2 BOOTJDK="$JAVA_HOME/bin"
+
+      - name: Verify IPA bundle and emit app-info.json
+        id: info
+        run: |
+          set -euo pipefail
+          IPA="$(ls artifacts/BowCobbleLauncher-*-ios.ipa)"
+          APP=artifacts/Payload/AngelAuraAmethyst.app
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")"
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")"
+          BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")"
+          echo "bundle=$BUNDLE_ID version=$VERSION build=$BUILD"
+          test "$BUNDLE_ID" = "vn.bowcobble.launcher.ios"
+          ldid -e "$APP/AngelAuraAmethyst" > entitlements.plist
+          cat entitlements.plist
+          echo "--- Java runtimes"
+          ls "$APP/java_runtimes"
+          cat "$APP/java_runtimes/java-21-openjdk/release"
+          echo "--- BowCobble bundled resources"
+          ls -la "$APP/coco"
+          test -f "$APP/coco/fabric-loader-0.20.1-1.21.1.json"
+          test -f "$APP/coco/coco_controls.json"
+          mkdir -p out
+          cp "$IPA" "out/vn.bowcobble.launcher.ios.ipa"
+          cp "$IPA" "out/BowCobbleLauncher-$VERSION-ios.ipa"
+          SIZE="$(stat -f%z "out/vn.bowcobble.launcher.ios.ipa")"
+          SHA="$(shasum -a 256 "out/vn.bowcobble.launcher.ios.ipa" | cut -d' ' -f1)"
+          echo "$SHA  vn.bowcobble.launcher.ios.ipa" > "out/vn.bowcobble.launcher.ios.ipa.sha256"
+          python3 - "$APP/Info.plist" entitlements.plist out/app-info.json "$VERSION" "$BUILD" "$BUNDLE_ID" "$SIZE" "$SHA" "$GITHUB_SHA" "$GITHUB_REPOSITORY" <<'PY'
+          import datetime, json, plistlib, sys
+          info = plistlib.load(open(sys.argv[1], "rb"))
+          ent = plistlib.load(open(sys.argv[2], "rb"))
+          privacy = {k: v for k, v in info.items() if k.startswith("NS") and k.endswith("UsageDescription")}
+          data = {
+              "appName": "BowCobble Launcher",
+              "version": sys.argv[4],
+              "buildVersion": sys.argv[5],
+              "bundleIdentifier": sys.argv[6],
+              "size": int(sys.argv[7]),
+              "sha256": sys.argv[8],
+              "commit": sys.argv[9],
+              "sourceRepo": sys.argv[10],
+              "publishedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "minOSVersion": info.get("MinimumOSVersion", "14.0"),
+              "entitlements": sorted(ent.keys()),
+              "privacy": privacy,
+          }
+          with open(sys.argv[3], "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          PY
+          cat out/app-info.json
+          ls -lh out
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BowCobbleLauncher-iOS-ipa
+          path: out/
+          retention-days: 30
+
+  release:
+    name: Attach IPA to GitHub Release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Download built IPA artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: BowCobbleLauncher-iOS-ipa
+          path: out
+
+      - name: Verify release tag matches CFBundleShortVersionString
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "Tag $TAG does not match CFBundleShortVersionString $VERSION"
+            exit 1
+          fi
+
+      - name: Upload IPA and app-info.json to Release
+        run: gh release upload "$TAG" "out/vn.bowcobble.launcher.ios.ipa" "out/vn.bowcobble.launcher.ios.ipa.sha256" "out/BowCobbleLauncher-$VERSION-ios.ipa" out/app-info.json --clobber -R "$GITHUB_REPOSITORY"
