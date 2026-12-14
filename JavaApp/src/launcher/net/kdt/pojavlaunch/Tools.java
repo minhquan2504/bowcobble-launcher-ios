@@ -143,7 +143,7 @@ public final class Tools {
             ), varArgMap
         );
         // Tools.dialogOnUiThread(this, "Result args", Arrays.asList(argsFromJson).toString());
-        return argsFromJson;
+        return BowQuickPlay.arguments(gameDir.getName(), argsFromJson);
     }
 
     public static String fromStringArray(String[] strArr) {
