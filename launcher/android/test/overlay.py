@@ -18,3 +18,9 @@ assert 'Cài bản mới' not in entry
 assert 'Tên trong game' in entry and 'Chơi' in entry
 assert 'bowProfile == null' in vm and 'ModpackImportOperation.Finished' in vm
 assert 'launchGameViewModel' in (src / 'ui/activities/MainActivity.kt').read_text().split('BowCobbleEntry(')[1].split(')')[0]
+assert 'Chơi ngay' in entry and 'Bản nhẹ' in entry
+assert 'BowSync.Mode.STANDARD' in entry and 'BowSync.Mode.LITE' in entry
+assert 'mode.key' in entry and 'BowSync.check(mode)' in entry
+assert 'bow_island' in entry and (p / 'src/main/res/drawable-nodpi/bow_island.jpg').stat().st_size > 0
+assert 'AlertDialog(' not in entry
+assert 'if (bowAdvanced) ModpackImportOperation(' in (src / 'ui/activities/MainActivity.kt').read_text()

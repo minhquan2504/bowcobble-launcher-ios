@@ -13,14 +13,23 @@ public class SyncTest {
     public static void main(String[] args) throws Exception {
         Path dir = Path.of(args[0]);
         String feed = Files.readString(dir.resolve("live.json"));
-        var plan = BowSync.plan(feed);
+        var normal = BowSync.plan(feed, BowSync.Mode.STANDARD);
+        var lite = BowSync.plan(feed, BowSync.Mode.LITE);
+        if (!normal.pack.key.equals("mobile-mrpack") || normal.id().equals(lite.id()))
+            throw new AssertionError("Standard must be independent");
+        reject(() -> BowSync.plan(feed.replace("mobile-mrpack", "other"), BowSync.Mode.STANDARD));
+        reject(() -> BowSync.plan(feed.replace(normal.pack.hash, "bad"), BowSync.Mode.STANDARD));
+        reject(() -> BowSync.plan(feed.replace("/api/downloads/mobile-mrpack", "https://example.org"), BowSync.Mode.STANDARD));
+        BowSync.plan(feed.replace("mobile-lite", "other"), BowSync.Mode.STANDARD);
+        BowSync.plan(feed.replace("mobile-mrpack", "other"), BowSync.Mode.LITE);
+        var plan = lite;
         if (!plan.pack.key.equals("mobile-lite") || !plan.controls.key.equals("mobile-controls-zl2"))
             throw new AssertionError("Wrong artifacts");
-        reject(() -> BowSync.plan(feed.replace("mobile-lite", "other")));
-        reject(() -> BowSync.plan(feed.replace(plan.pack.hash, "bad")));
-        reject(() -> BowSync.plan(feed.replace("/api/downloads/mobile-lite", "https://example.org")));
-        for (var item : Arrays.asList(plan.pack, plan.controls)) {
-            File source = dir.resolve(item == plan.pack ? "mobile-lite.mrpack" : "controls.json").toFile();
+        reject(() -> BowSync.plan(feed.replace("mobile-lite", "other"), BowSync.Mode.LITE));
+        reject(() -> BowSync.plan(feed.replace(plan.pack.hash, "bad"), BowSync.Mode.LITE));
+        reject(() -> BowSync.plan(feed.replace("/api/downloads/mobile-lite", "https://example.org"), BowSync.Mode.LITE));
+        for (var item : Arrays.asList(plan.pack, normal.pack, plan.controls)) {
+            File source = dir.resolve(item == plan.controls ? "controls.json" : item.key + ".mrpack").toFile();
             File target = dir.resolve(item.key + ".verified").toFile();
             Files.writeString(target.toPath(), "previous");
             reject(() -> item.receive(new ByteArrayInputStream(new byte[1]), target));

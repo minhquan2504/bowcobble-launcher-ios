@@ -2,7 +2,7 @@ name: BowCobble Android ARM64
 on:
   push:
     branches: [test/bow-android-20261214]
-    paths: ['launcher/android/**', 'launcher/assets/icon.png', '.github/workflows/bow-mobile-test.yml']
+    paths: ['launcher/android/**', 'launcher/assets/*', '.github/workflows/bow-mobile-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,13 +36,13 @@ jobs:
       - name: Assemble
         run: |
           cd "$ZROOT"
-          ./gradlew :ZalithLauncher:assembleDebug -Darch=arm64 --max-workers=3 --stacktrace
-          apk=$(find ZalithLauncher/build/outputs/apk/debug -name '*.apk' -print -quit)
+          ./gradlew :ZalithLauncher:assembleRelease -Darch=arm64 --max-workers=3 --stacktrace
+          apk=$(find ZalithLauncher/build/outputs/apk/release -name '*.apk' -print -quit)
           test -s "$apk"
-          cp "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-test.apk"
+          cp "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: BowCobble-Android-ARM64-test
-          path: ${{ runner.temp }}/BowCobble-Android-ARM64-test.apk
+          name: BowCobble-Android-ARM64-unsigned
+          path: ${{ runner.temp }}/BowCobble-Android-ARM64-unsigned.apk
           retention-days: 3
           if-no-files-found: error

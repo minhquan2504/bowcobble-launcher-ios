@@ -1,4 +1,4 @@
-"""Materialize a separate, pinned BowCobble Android debug build outside the repo."""
+"""Materialize a separate, pinned BowCobble Android build outside the repo."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -54,13 +54,44 @@ def prepare(dest):
         ("launcher_name", "ZalithLauncher", "BowCobble"),
         ("launcher_app_name", "Zalith Launcher", "BowCobble"),
         ("launcher_short_name", "ZL2", "Bow"),
-        ("launcher_version_name", "2.9.3", "2.9.3-bow.1"),
+        ("launcher_version_name", "2.9.3", "1.0.0"),
         ("url_home", "https://github.com/ZalithLauncher/ZalithLauncher2", "https://bowcobble.io.vn")
     ]:
         change(module / "gradle.properties", key + "=" + orig, key + "=" + new)
-    anchor = "                ModpackImportOperation("
-    change(java / "ui/activities/MainActivity.kt", anchor,
-           "                com.movtery.zalithlauncher.bow.BowCobbleEntry(modpackImportViewModel, launchGameViewModel)\n" + anchor)
+    change(build, 'signingConfig = signingConfigs.getByName("releaseBuild")',
+           'signingConfig = null // BowCobble signs offline')
+    change(build, "isMinifyEnabled = true", "isMinifyEnabled = false")
+    change(build, "isShrinkResources = true", "isShrinkResources = false")
+    shutil.copyfile(HERE.parent / "assets/hero-bg.jpg", icon.with_name("bow_island.jpg"))
+    activity = java / "ui/activities/MainActivity.kt"
+    change(activity, "                val guides = rememberAppGuides(eventViewModel)", """                val bowAdvancedState = androidx.compose.runtime.saveable.rememberSaveable {
+                    androidx.compose.runtime.mutableStateOf(isImporting)
+                }
+                val bowAdvanced = bowAdvancedState.value
+                val guides = rememberAppGuides(eventViewModel)""")
+    change(activity, "                    Background(", """                    if (!bowAdvanced) {
+                        com.movtery.zalithlauncher.bow.BowCobbleEntry(modpackImportViewModel, launchGameViewModel) {
+                            bowAdvancedState.value = true
+                        }
+                    } else {
+                    androidx.activity.compose.BackHandler(
+                        enabled = screenBackStackModel.mainScreen.currentKey is NormalNavKey.LauncherMain
+                    ) { bowAdvancedState.value = false }
+                    Background(""")
+    change(activity, "                    LaunchGameOperation(", """                    }
+                    LaunchGameOperation(""")
+    change(activity, "                    if (flow != null) {", "                    if (bowAdvanced && flow != null) {")
+    change(activity, "                ModpackImportOperation(", "                if (bowAdvanced) ModpackImportOperation(")
+    # The upstream updater distributes a different package and signing key.
+    change(activity, """        if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
+            lifecycleScope.launch {
+                launcherUpgradeViewModel.checkOnAppStart()
+            }
+        }""", "")
+    setup = java / "ui/screens/splash/UnpackScreen.kt"
+    original = setup.read_text()
+    change(setup, original[original.index("    BaseScreen("):original.index("\n}", original.index("    BaseScreen("))],
+           "    com.movtery.zalithlauncher.bow.BowSetup(items, onAgreeClick)")
     vm = java / "viewmodel/ModpackImportViewModel.kt"
     change(vm, "        onStop: () -> Unit = {}", """        onStop: () -> Unit = {},
         bowProfile: String? = null,
@@ -96,4 +127,4 @@ if __name__ == "__main__":
     subprocess.run(["python3", HERE / "test/overlay.py", root], check=True)
     print(root, flush=True)
     if args.build:
-        subprocess.run(["./gradlew", ":ZalithLauncher:assembleDebug", "-Darch=arm64"], cwd=root, check=True)
+        subprocess.run(["./gradlew", ":ZalithLauncher:assembleRelease", "-Darch=arm64"], cwd=root, check=True)
