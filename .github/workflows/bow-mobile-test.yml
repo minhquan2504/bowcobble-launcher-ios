@@ -28,7 +28,9 @@ jobs:
           rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
           cargo install cargo-ndk --version 4.1.2 --locked &
           cargo_job=$!
-          sdkmanager 'ndk;25.2.9519653' 'platforms;android-37.2'
+          sdk=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort -V | tail -1)
+          test -x "$sdk"
+          "$sdk" --install "ndk;25.2.9519653"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653" >> "$GITHUB_ENV"
           wait "$cargo_job"
       - name: Assemble
