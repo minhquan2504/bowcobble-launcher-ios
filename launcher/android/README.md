@@ -1,10 +1,10 @@
-# BowCobble Android 1.0.0 · ARM64
+# BowCobble Android 1.0.1 · ARM64
 
-Bản sửa đổi không chính thức dựa trên [Zalith Launcher 2 phiên bản 2.9.3](https://github.com/ZalithLauncher/ZalithLauncher2/tree/a82ffd63b77cac3803132b953c574f49bc32d793). Bản sửa đổi ngày 14/12/2026 do BowCobble thực hiện. Mã launcher theo GPL-3.0-or-later. Giữ nguyên các thông báo bản quyền của MovTery và các tác giả gốc.
+Bản sửa đổi không chính thức dựa trên [Zalith Launcher 2 phiên bản 2.9.3](https://github.com/ZalithLauncher/ZalithLauncher2/tree/a82ffd63b77cac3803132b953c574f49bc32d793). Bản sửa đổi ngày 16/12/2026 do BowCobble thực hiện. Mã launcher theo GPL-3.0-or-later. Giữ nguyên các thông báo bản quyền của MovTery và các tác giả gốc.
 
 ## Luồng chơi
 
-Nhập tên 3–16 ký tự. Chọn **Chơi ngay** để tải `mobile-mrpack` (60 FPS, 6 chunk) hoặc **Bản nhẹ** để tải `mobile-lite` (30 FPS, 4 chunk). Đây là giới hạn mặc định, tốc độ thực tế tùy thiết bị. Ứng dụng lấy gói đã chọn và `mobile-controls-zl2` từ API HTTPS của BowCobble, kiểm tra dung lượng và SHA-256, rồi tự nhập gói bằng trình cài Modrinth. Máy tự chọn hồ sơ, gắn bộ phím và mở máy chủ `play.bowcobble.io.vn`. Mỗi chế độ dùng lại hồ sơ riêng khi mã băm không đổi. Khi đổi bản, ứng dụng tạo hồ sơ riêng, giữ lại bản cũ và chưa chuyển tuỳ chỉnh giữa hai bản.
+Nhập tên 3–16 ký tự. Chọn **Chơi ngay** để tải `mobile-mrpack` (60 FPS, 6 chunk) hoặc **Bản nhẹ** để tải `mobile-lite` (30 FPS, 4 chunk). Đây là giới hạn mặc định, tốc độ thực tế tùy thiết bị. Ứng dụng lấy gói đã chọn và `mobile-controls-zl2` từ API HTTPS của BowCobble, kiểm tra dung lượng và SHA-256, rồi tự nhập gói bằng trình cài Modrinth. Máy tự chọn hồ sơ, gắn bộ phím và mở máy chủ `play.bowcobble.io.vn:25568`. Mỗi chế độ dùng lại hồ sơ riêng khi mã băm không đổi. Khi đổi bản, ứng dụng tạo hồ sơ riêng, giữ lại bản cũ và chưa chuyển tuỳ chỉnh giữa hai bản.
 
 Ứng dụng chọn tài khoản có tên tương ứng hoặc tạo tài khoản cục bộ. Chọn **Nâng cao** nếu cần đăng nhập Microsoft hay chọn giữa hai tài khoản trùng tên. Đăng nhập vào máy chủ vẫn thực hiện trong game. Không lưu mật khẩu máy chủ. Việc đọc và đồng ý điều khoản, cấp quyền hoặc xác nhận sử dụng dữ liệu di động do người chơi thực hiện.
 

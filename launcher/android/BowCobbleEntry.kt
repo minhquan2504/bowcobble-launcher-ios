@@ -48,7 +48,7 @@ import java.util.UUID
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 
-private const val HOST = "play.bowcobble.io.vn"
+private const val HOST = "play.bowcobble.io.vn:25568"
 private const val PREFS = "bow-sync"
 
 private fun configure(context: Context, profile: String, controls: File, id: String, mode: BowSync.Mode) {

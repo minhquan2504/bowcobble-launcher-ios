@@ -24,3 +24,7 @@ assert 'mode.key' in entry and 'BowSync.check(mode)' in entry
 assert 'bow_island' in entry and (p / 'src/main/res/drawable-nodpi/bow_island.jpg').stat().st_size > 0
 assert 'AlertDialog(' not in entry
 assert 'if (bowAdvanced) ModpackImportOperation(' in (src / 'ui/activities/MainActivity.kt').read_text()
+props = (p / 'gradle.properties').read_text().splitlines()
+assert 'launcher_version_name=1.0.1' in props
+assert 'launcher_version_code=200054' in props
+assert 'HOST = "play.bowcobble.io.vn:25568"' in entry
