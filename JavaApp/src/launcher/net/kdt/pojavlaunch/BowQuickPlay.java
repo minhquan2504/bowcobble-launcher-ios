@@ -12,7 +12,7 @@ final class BowQuickPlay {
         }
         String[] connected = Arrays.copyOf(args, args.length + 2);
         connected[args.length] = "--quickPlayMultiplayer";
-        connected[args.length + 1] = "play.bowcobble.io.vn";
+        connected[args.length + 1] = "play.bowcobble.io.vn:25568";
         return connected;
     }
 }
