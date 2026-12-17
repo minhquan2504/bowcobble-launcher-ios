@@ -80,3 +80,4 @@ jobs:
         run: |
           gh release delete android-unsigned-1.0.2 --yes --cleanup-tag 2>/dev/null || true
           gh release create android-unsigned-1.0.2             "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"             "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk.sha256"             "$RUNNER_TEMP/apksigner.jar"             "$RUNNER_TEMP/apksigner.jar.sha256"             --title "Temporary unsigned Android 1.0.2 CI build (do not install)"             --notes "Unsigned release APK generated for local offline signing. Will be deleted immediately after signing."             --prerelease             --latest=false             --target "${{ github.sha }}"
+# cleanup
