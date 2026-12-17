@@ -2,6 +2,7 @@ package com.movtery.zalithlauncher.bow
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.*
@@ -44,28 +45,49 @@ import com.movtery.zalithlauncher.viewmodel.LaunchGameViewModel
 import com.movtery.zalithlauncher.viewmodel.ModpackImportOperation
 import com.movtery.zalithlauncher.viewmodel.ModpackImportViewModel
 import java.io.File
-import java.util.UUID
+import java.util.Locale
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 
 private const val HOST = "play.bowcobble.io.vn:25568"
 private const val PREFS = "bow-sync"
+private const val FALLBACK_VERSION = "1.0.2"
 
-private fun configure(context: Context, profile: String, controls: File, id: String, mode: BowSync.Mode) {
+private fun currentAppVersion(context: Context): String {
+    return try {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: FALLBACK_VERSION
+    } catch (_: Exception) {
+        FALLBACK_VERSION
+    }
+}
+
+private fun formatSizeMb(bytes: Long): String {
+    if (bytes <= 0L) return "0 MB"
+    if (bytes < 1024L * 1024L) return "${(bytes / 1024L).coerceAtLeast(1L)} KB"
+    return String.format(Locale.US, "%.1f MB", bytes.toDouble() / (1024.0 * 1024.0))
+}
+
+private fun configure(context: Context, profile: String, controls: File?, releaseId: String?, controlsHash: String?, mode: BowSync.Mode) {
     val dir = File(getVersionsHome(), profile)
-    check(File(dir, "$profile.json").isFile && controls.isFile)
+    check(File(dir, "$profile.json").isFile)
     val memory = ActivityManager.MemoryInfo()
     context.getSystemService(ActivityManager::class.java)!!.getMemoryInfo(memory)
     VersionConfig.parseConfig(dir).apply {
-        control = controls.name
+        if (controls != null && controls.isFile) control = controls.name
         isolationType = SettingState.ENABLE
         serverIp = HOST
-        ramAllocation = if (memory.totalMem >= 5500L * 1024 * 1024) 3072 else 2048
+        if (ramAllocation <= 0) {
+            ramAllocation = if (memory.totalMem >= 5500L * 1024 * 1024) 3072 else 2048
+        }
         saveWithThrowable()
     }
     ControlManager.refresh()
-    context.getSharedPreferences(mode.key, Context.MODE_PRIVATE).edit()
-        .putString("release", id).putString("profile", profile).putString("layout", controls.name).apply()
+    val editor = context.getSharedPreferences(mode.key, Context.MODE_PRIVATE).edit()
+        .putString("profile", profile)
+    if (releaseId != null) editor.putString("release", releaseId)
+    if (controls != null) editor.putString("layout", controls.name)
+    if (controlsHash != null) editor.putString("controlsHash", controlsHash)
+    editor.apply()
 }
 
 private suspend fun selectPlayer(name: String) {
@@ -94,8 +116,62 @@ fun BowCobbleEntry(vm: ModpackImportViewModel, launcher: LaunchGameViewModel, on
     var name by rememberSaveable { mutableStateOf(prefs.getString("player", "") ?: "") }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
+    var deltaProgress by remember { mutableStateOf<Float?>(null) }
     var fps by rememberSaveable { mutableStateOf(60) }
+    var pendingStandardBytes by remember { mutableStateOf(0L) }
+    var pendingLiteBytes by remember { mutableStateOf(0L) }
+    var pendingStandardDeletes by remember { mutableStateOf(0) }
+    var pendingLiteDeletes by remember { mutableStateOf(0) }
+    var apkUpdateVersion by remember { mutableStateOf<String?>(null) }
+    var apkUpdateUrl by remember { mutableStateOf(BowSync.ORIGIN + "/download") }
+    var activeJob by remember { mutableStateOf<Job?>(null) }
     val scope = rememberCoroutineScope()
+    val appVersion = remember { currentAppVersion(context) }
+
+    LaunchedEffect(Unit) {
+        try {
+            GamePathManager.waitForRefresh()
+            val versionsHome = File(getVersionsHome())
+            for (mode in listOf(BowSync.Mode.STANDARD, BowSync.Mode.LITE)) {
+                val manifest = withContext(Dispatchers.IO) {
+                    try { BowSync.checkManifest(mode) } catch (_: Exception) { null }
+                }
+                if (manifest != null) {
+                    val latestApk = manifest.androidLatestVersion
+                    if (!latestApk.isNullOrBlank() && BowSync.compareSemver(latestApk, appVersion) > 0) {
+                        apkUpdateVersion = latestApk
+                        if (!manifest.apkDownloadUrl.isNullOrBlank()) apkUpdateUrl = manifest.apkDownloadUrl
+                    }
+                    val profileDir = File(versionsHome, mode.profileName)
+                    if (VersionsManager.isVersionExists(mode.profileName, true) && profileDir.isDirectory) {
+                        val plan = withContext(Dispatchers.IO) {
+                            try { BowSync.diff(profileDir, manifest) } catch (_: Exception) { null }
+                        }
+                        if (plan != null && !plan.isUpToDate) {
+                            if (mode == BowSync.Mode.STANDARD) {
+                                pendingStandardBytes = plan.totalBytes
+                                pendingStandardDeletes = plan.toDelete.size
+                            } else {
+                                pendingLiteBytes = plan.totalBytes
+                                pendingLiteDeletes = plan.toDelete.size
+                            }
+                        }
+                    }
+                } else {
+                    val legacy = withContext(Dispatchers.IO) {
+                        try { BowSync.check(mode) } catch (_: Exception) { null }
+                    }
+                    val latestApk = legacy?.apkVersion
+                    if (!latestApk.isNullOrBlank() && BowSync.compareSemver(latestApk, appVersion) > 0) {
+                        apkUpdateVersion = latestApk
+                    }
+                }
+            }
+        } catch (_: Exception) {
+            // Silent pre-check failure when offline
+        }
+    }
+
     val ready = vm.bowReady
     LaunchedEffect(ready) {
         if (ready == null) return@LaunchedEffect
@@ -130,55 +206,147 @@ fun BowCobbleEntry(vm: ModpackImportViewModel, launcher: LaunchGameViewModel, on
             vm.importOperation = ModpackImportOperation.None
         }
     }
+
     fun play(mode: BowSync.Mode) {
         if (locked || !valid) return
         focus.clearFocus()
         fps = mode.fps
         busy = true
-        scope.launch {
+        deltaProgress = null
+        activeJob = scope.launch {
             try {
                 status = "Đang kiểm tra bản cập nhật…"
                 GamePathManager.waitForRefresh()
-                val release = runInterruptible(Dispatchers.IO) { BowSync.check(mode) }
                 val cache = context.getSharedPreferences(mode.key, Context.MODE_PRIVATE)
-                val last = cache.getString("profile", null)
-                val layout = cache.getString("layout", null)
-                if (last != null && layout != null && release.id() == cache.getString("release", null)
-                    && VersionsManager.isVersionExists(last, true)
-                    && File(PathManager.DIR_CONTROL_LAYOUTS, layout).isFile) {
-                    status = null
-                    VersionsManager.refresh("BowCobble", last)
-                    vm.bowReady = last
-                } else {
-                    val profile = "BowCobble-" + UUID.randomUUID().toString().take(12)
-                    check(!VersionsManager.isVersionExists(profile))
-                    val pack = File(context.cacheDir, "$profile.mrpack")
-                    val buttons = File(PathManager.DIR_CONTROL_LAYOUTS, "$profile.json")
-                    status = "Đang tải bản ${mode.fps} FPS và bộ phím…"
-                    try {
+                val stableProfile = mode.profileName
+                val legacyProfile = cache.getString("profile", null)
+                val savedLayout = cache.getString("layout", null)
+                val versionsHome = File(getVersionsHome())
+                val stableDir = File(versionsHome, stableProfile)
+                val hasStable = VersionsManager.isVersionExists(stableProfile, true)
+
+                val manifest = runInterruptible(Dispatchers.IO) {
+                    try { BowSync.checkManifest(mode) } catch (_: Exception) { null }
+                }
+
+                if (hasStable && manifest != null) {
+                    if (legacyProfile != null && legacyProfile != stableProfile) {
                         runInterruptible(Dispatchers.IO) {
-                            release.pack.download(pack)
-                            release.controls.download(buttons)
+                            BowSync.migrateLegacyProfile(versionsHome, legacyProfile, stableProfile)
                         }
-                        check(vm.importOperation == ModpackImportOperation.None)
-                        vm.import(context, Uri.fromFile(pack), bowProfile = profile,
-                            onInstalled = { version -> configure(context, version, buttons, release.id(), mode) },
-                            onStop = {
-                                pack.delete()
-                                if (cache.getString("profile", null) != profile) buttons.delete()
-                            })
+                    }
+                    val plan = runInterruptible(Dispatchers.IO) { BowSync.diff(stableDir, manifest) }
+                    if (!plan.isUpToDate) {
+                        status = if (plan.toDownload.isNotEmpty()) {
+                            "Đang cập nhật ${plan.toDownload.size} tệp (${formatSizeMb(plan.totalBytes)})…"
+                        } else {
+                            "Đang dọn ${plan.toDelete.size} tệp cũ…"
+                        }
+                        deltaProgress = 0.02f
+                        runInterruptible(Dispatchers.IO) {
+                            BowSync.applyDelta(stableDir, manifest) { done, total, currentFile, _, _ ->
+                                val ratio = if (total > 0) done.toFloat() / total.toFloat() else 1f
+                                scope.launch {
+                                    if (!busy || !isActive) return@launch
+                                    deltaProgress = ratio.coerceIn(0.02f, 0.99f)
+                                    val baseName = currentFile.substringAfterLast('/')
+                                    status = "Đang tải ($done/$total) · $baseName"
+                                }
+                            }
+                        }
+                    }
+                    if (mode == BowSync.Mode.STANDARD) {
+                        pendingStandardBytes = 0L
+                        pendingStandardDeletes = 0
+                    } else {
+                        pendingLiteBytes = 0L
+                        pendingLiteDeletes = 0
+                    }
+
+                    // Refresh controls layout in place if missing or updated
+                    val controlsFile = File(PathManager.DIR_CONTROL_LAYOUTS, savedLayout ?: "$stableProfile.json")
+                    var updatedControlsHash = cache.getString("controlsHash", null)
+                    val release = runInterruptible(Dispatchers.IO) {
+                        try { BowSync.check(mode) } catch (_: Exception) { null }
+                    }
+                    if (release != null && (!controlsFile.isFile || release.controls.hash != updatedControlsHash)) {
+                        status = "Đang cập nhật bộ phím…"
+                        runInterruptible(Dispatchers.IO) { release.controls.download(controlsFile) }
+                        updatedControlsHash = release.controls.hash
+                    }
+                    configure(context, stableProfile, if (controlsFile.isFile) controlsFile else null,
+                        release?.id() ?: cache.getString("release", null), updatedControlsHash, mode)
+                    deltaProgress = null
+                    status = null
+                    VersionsManager.refresh("BowCobble", stableProfile)
+                    vm.bowReady = stableProfile
+                } else {
+                    val release = runInterruptible(Dispatchers.IO) { BowSync.check(mode) }
+                    val activeExisting = when {
+                        hasStable -> stableProfile
+                        legacyProfile != null && VersionsManager.isVersionExists(legacyProfile, true) -> legacyProfile
+                        else -> null
+                    }
+                    if (activeExisting != null && savedLayout != null
+                        && release.id() == cache.getString("release", null)
+                        && File(PathManager.DIR_CONTROL_LAYOUTS, savedLayout).isFile) {
                         status = null
-                    } catch (e: Exception) {
-                        pack.delete()
-                        buttons.delete()
-                        throw e
+                        VersionsManager.refresh("BowCobble", activeExisting)
+                        vm.bowReady = activeExisting
+                    } else if (hasStable) {
+                        // Legacy endpoint without delta manifest while stable profile already exists: launch existing & note update
+                        val controlsFile = File(PathManager.DIR_CONTROL_LAYOUTS, savedLayout ?: "$stableProfile.json")
+                        if (!controlsFile.isFile) {
+                            runInterruptible(Dispatchers.IO) { release.controls.download(controlsFile) }
+                        }
+                        configure(context, stableProfile, controlsFile, cache.getString("release", null), release.controls.hash, mode)
+                        status = "Có bản cập nhật mới — dùng bản hiện tại (mở Nâng cao nếu cần)."
+                        VersionsManager.refresh("BowCobble", stableProfile)
+                        vm.bowReady = stableProfile
+                    } else {
+                        val pack = File(context.cacheDir, "$stableProfile.mrpack")
+                        val buttons = File(PathManager.DIR_CONTROL_LAYOUTS, "$stableProfile.json")
+                        status = "Đang tải bản ${mode.fps} FPS và bộ phím…"
+                        try {
+                            runInterruptible(Dispatchers.IO) {
+                                release.pack.download(pack)
+                                release.controls.download(buttons)
+                            }
+                            check(vm.importOperation == ModpackImportOperation.None)
+                            vm.import(context, Uri.fromFile(pack), bowProfile = stableProfile,
+                                onInstalled = { version ->
+                                    if (legacyProfile != null && legacyProfile != version) {
+                                        BowSync.migrateLegacyProfile(versionsHome, legacyProfile, version)
+                                    }
+                                    configure(context, version, buttons, release.id(), release.controls.hash, mode)
+                                    if (manifest != null) {
+                                        scope.launch(Dispatchers.IO) {
+                                            try { BowSync.applyDelta(File(versionsHome, version), manifest, null) } catch (_: Exception) {}
+                                        }
+                                    }
+                                },
+                                onStop = {
+                                    pack.delete()
+                                    if (cache.getString("profile", null) != stableProfile) buttons.delete()
+                                })
+                            status = null
+                        } catch (e: Exception) {
+                            pack.delete()
+                            buttons.delete()
+                            throw e
+                        }
                     }
                 }
             } catch (e: CancellationException) {
+                status = "Đã hủy cập nhật."
                 throw e
             } catch (e: Exception) {
                 status = "Không tải được. Kiểm tra Wi-Fi và dung lượng rồi thử lại."
-            } finally { busy = false }
+            } finally {
+                deltaProgress = null
+                activeJob = null
+                busy = false
+            }
         }
     }
 
@@ -205,15 +373,36 @@ fun BowCobbleEntry(vm: ModpackImportViewModel, launcher: LaunchGameViewModel, on
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val newApk = apkUpdateVersion
+            if (newApk != null && !locked) {
+                Row(
+                    Modifier.clip(Pill).background(Color(0xfff0fdf4)).border(1.5.dp, Color(0xff10b981), Pill)
+                        .clickable {
+                            try {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(apkUpdateUrl))
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                context.startActivity(intent)
+                            } catch (_: Exception) {}
+                        }
+                        .padding(horizontal = 14.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Đã có APK v$newApk", color = Color(0xff065f46), fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                    Text("Tải ngay", Modifier.background(Color(0xff10b981), Pill).padding(horizontal = 9.dp, vertical = 2.dp),
+                        color = Color.White, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                }
+            }
             if (locked) {
                 val message = when {
                     importing -> "Đang cài bản $fps FPS"
                     busy -> status ?: "Đang chuẩn bị"
                     else -> "Đang mở game · $fps FPS"
                 }
-                Loading(message, tasks) {
+                Loading(message, tasks, deltaProgress, canCancel = tasks.isNotEmpty() || activeJob != null) {
                     when {
                         importing -> vm.cancel()
+                        activeJob != null -> activeJob?.cancel()
                         flow != null -> launcher.cancel()
                     }
                 }
@@ -227,11 +416,23 @@ fun BowCobbleEntry(vm: ModpackImportViewModel, launcher: LaunchGameViewModel, on
                     .padding(horizontal = 14.dp, vertical = 4.dp), color = Color.White, fontSize = 13.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    PlayButton("Chơi ngay", BowSync.Mode.STANDARD, valid, ::play)
-                    PlayButton("Bản nhẹ", BowSync.Mode.LITE, valid, ::play)
+                    val stdHasUpdate = pendingStandardBytes > 0L || pendingStandardDeletes > 0
+                    val liteHasUpdate = pendingLiteBytes > 0L || pendingLiteDeletes > 0
+                    val stdLabel = when {
+                        pendingStandardBytes > 0L -> "Cập nhật (${formatSizeMb(pendingStandardBytes)})"
+                        pendingStandardDeletes > 0 -> "Cập nhật"
+                        else -> "Chơi ngay"
+                    }
+                    val liteLabel = when {
+                        pendingLiteBytes > 0L -> "Cập nhật (${formatSizeMb(pendingLiteBytes)})"
+                        pendingLiteDeletes > 0 -> "Cập nhật"
+                        else -> "Bản nhẹ"
+                    }
+                    PlayButton(stdLabel, BowSync.Mode.STANDARD, valid, stdHasUpdate, ::play)
+                    PlayButton(liteLabel, BowSync.Mode.LITE, valid, liteHasUpdate, ::play)
                 }
             }
-            Text("Bản sửa đổi không chính thức của Zalith Launcher 2", color = Color.White,
+            Text("BowCobble v$appVersion · Bản sửa đổi không chính thức của Zalith Launcher 2", color = Color.White,
                 fontSize = 10.sp, lineHeight = 13.sp)
         }
     }
@@ -267,33 +468,46 @@ private fun Island(content: @Composable BoxScope.() -> Unit) {
 }
 
 @Composable
-private fun PlayButton(label: String, mode: BowSync.Mode, valid: Boolean, play: (BowSync.Mode) -> Unit) {
+private fun PlayButton(label: String, mode: BowSync.Mode, valid: Boolean, hasUpdate: Boolean, play: (BowSync.Mode) -> Unit) {
     val main = mode == BowSync.Mode.STANDARD
-    val ink = if (main) Color(0xff502a04) else Ink
+    val ink = when {
+        hasUpdate -> Color(0xff064e3b)
+        main -> Color(0xff502a04)
+        else -> Ink
+    }
     val shape = RoundedCornerShape(19.dp)
-    val tint = if (main) listOf(Color(0xffffeb85), Color(0xffffbb18)) else listOf(Color.White, Color(0xffd3f4ff))
-    Row(Modifier.background(if (main) Color(0xffba6609) else Ink, shape).padding(bottom = 4.dp)
+    val tint = when {
+        hasUpdate -> listOf(Color(0xffd1fae5), Color(0xff34d399))
+        main -> listOf(Color(0xffffeb85), Color(0xffffbb18))
+        else -> listOf(Color.White, Color(0xffd3f4ff))
+    }
+    val borderBottom = when {
+        hasUpdate -> Color(0xff047857)
+        main -> Color(0xffba6609)
+        else -> Ink
+    }
+    Row(Modifier.background(borderBottom, shape).padding(bottom = 4.dp)
         .clip(shape).background(Brush.verticalGradient(tint)).border(2.dp, ink, shape)
         .clickable(enabled = valid, role = androidx.compose.ui.semantics.Role.Button) { play(mode) }
         .height(if (main) 58.dp else 52.dp).padding(horizontal = if (main) 22.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (main) Icon(painterResource(R.drawable.ic_play_arrow_filled), null, Modifier.size(24.dp), tint = ink)
-        Text(label, fontWeight = FontWeight.Black, fontSize = if (main) 19.sp else 16.sp, color = ink)
+        if (main && !hasUpdate) Icon(painterResource(R.drawable.ic_play_arrow_filled), null, Modifier.size(24.dp), tint = ink)
+        Text(label, fontWeight = FontWeight.Black, fontSize = if (main) 18.sp else 15.sp, color = ink)
         Text("${mode.fps} FPS", Modifier.background(ink.copy(alpha = .10f), Pill)
             .padding(horizontal = 8.dp, vertical = 3.dp), color = ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
     }
 }
 
 @Composable
-private fun Loading(message: String, tasks: List<TitledTask>, cancel: () -> Unit) {
+private fun Loading(message: String, tasks: List<TitledTask>, overrideProgress: Float? = null, canCancel: Boolean = tasks.isNotEmpty(), cancel: () -> Unit) {
     val active = tasks.firstOrNull { it.task.stage.collectAsState().value == TaskStage.RUNNING }
-    val part = active?.task?.progress?.collectAsState()?.value ?: -1f
+    val part = overrideProgress ?: active?.task?.progress?.collectAsState()?.value ?: -1f
     Column(Modifier.widthIn(max = 440.dp).fillMaxWidth().background(Foam, RoundedCornerShape(20.dp))
         .padding(horizontal = 20.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(message, Modifier.weight(1f), color = Ink, fontWeight = FontWeight.Bold)
+            Text(message, Modifier.weight(1f), color = Ink, fontWeight = FontWeight.Bold, maxLines = 1)
             if (part >= 0f) Text("${(100 * part).toInt()}%", color = Ink)
-            if (tasks.isNotEmpty()) TextButton(onClick = cancel) { Text("Hủy", color = Ink) }
+            if (canCancel) TextButton(onClick = cancel) { Text("Hủy", color = Ink) }
         }
         if (part >= 0f) LinearProgressIndicator(progress = { part }, modifier = Modifier.fillMaxWidth(), color = Ink)
         else LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), color = Ink)

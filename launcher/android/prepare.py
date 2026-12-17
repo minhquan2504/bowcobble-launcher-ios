@@ -54,8 +54,8 @@ def prepare(dest):
         ("launcher_name", "ZalithLauncher", "BowCobble"),
         ("launcher_app_name", "Zalith Launcher", "BowCobble"),
         ("launcher_short_name", "ZL2", "Bow"),
-        ("launcher_version_name", "2.9.3", "1.0.1"),
-        ("launcher_version_code", "200053", "200054"),
+        ("launcher_version_name", "2.9.3", "1.0.2"),
+        ("launcher_version_code", "200053", "200055"),
         ("url_home", "https://github.com/ZalithLauncher/ZalithLauncher2", "https://bowcobble.io.vn")
     ]:
         change(module / "gradle.properties", key + "=" + orig, key + "=" + new)

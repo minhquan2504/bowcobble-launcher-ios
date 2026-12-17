@@ -1,6 +1,6 @@
-# BowCobble Android 1.0.1 · ARM64
+# BowCobble Android 1.0.2 · ARM64
 
-Bản sửa đổi không chính thức dựa trên [Zalith Launcher 2 phiên bản 2.9.3](https://github.com/ZalithLauncher/ZalithLauncher2/tree/a82ffd63b77cac3803132b953c574f49bc32d793). Bản sửa đổi ngày 16/12/2026 do BowCobble thực hiện. Mã launcher theo GPL-3.0-or-later. Giữ nguyên các thông báo bản quyền của MovTery và các tác giả gốc.
+Bản sửa đổi không chính thức dựa trên [Zalith Launcher 2 phiên bản 2.9.3](https://github.com/ZalithLauncher/ZalithLauncher2/tree/a82ffd63b77cac3803132b953c574f49bc32d793). Bản sửa đổi ngày 17/12/2026 do BowCobble thực hiện. Mã launcher theo GPL-3.0-or-later. Giữ nguyên các thông báo bản quyền của MovTery và các tác giả gốc.
 
 ## Luồng chơi
 
@@ -20,7 +20,7 @@ python3 launcher/android/prepare.py "$work" --build
 find "$work" -name '*.apk'
 ```
 
-Bỏ `--build` nếu chỉ kiểm tra nguồn. Script đối chiếu mã băm kho lưu trữ trước khi giải nén, áp dụng phần thay đổi và chạy kiểm tra tích hợp mã nguồn. Nếu đã chuẩn bị nguồn, vào thư mục được in ra và chạy `./gradlew :ZalithLauncher:assembleRelease -Darch=arm64`. Package phát hành là `vn.bowcobble.launcher.v2`. APK chưa ký, cài riêng với Zalith và bản debug sau khi ký bằng apksigner.
+Bỏ `--build` nếu chỉ kiểm tra nguồn. Script đối chiếu mã băm kho lưu trữ trước khi giải nén, áp dụng phần thay đổi và chạy kiểm tra tích hợp mã nguồn. Nếu đã chuẩn bị nguồn, vào thư mục được in ra và chạy `./gradlew :ZalithLauncher:assembleRelease -Darch=arm64`. Package phát hành là `vn.bowcobble.launcher`. APK chưa ký, cài riêng với Zalith và bản debug sau khi ký bằng apksigner.
 
 ## Kiểm thử
 

@@ -5,9 +5,20 @@ on:
     paths: ['launcher/android/**', 'launcher/assets/*', '.github/workflows/bow-mobile-test.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
+  cleanup:
+    if: ${{ contains(github.event.head_commit.message, '[cleanup-unsigned]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete temporary unsigned prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-unsigned-1.0.2 --yes --cleanup-tag 2>/dev/null || true
   apk:
+    if: ${{ !contains(github.event.head_commit.message, '[cleanup-unsigned]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -39,10 +50,33 @@ jobs:
           ./gradlew :ZalithLauncher:assembleRelease -Darch=arm64 --max-workers=3 --stacktrace
           apk=$(find ZalithLauncher/build/outputs/apk/release -name '*.apk' -print -quit)
           test -s "$apk"
-          cp "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"
+          zipalign=$(find "$ANDROID_HOME/build-tools" -name zipalign -type f | sort -V | tail -1)
+          if [ -x "$zipalign" ]; then
+            if "$zipalign" -c -P 16 4 "$apk" 2>/dev/null; then
+              cp "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"
+            elif "$zipalign" -f -P 16 4 "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk" 2>/dev/null; then
+              true
+            elif ! "$zipalign" -c -p 4 "$apk" 2>/dev/null; then
+              "$zipalign" -f -p 4 "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"
+            else
+              cp "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"
+            fi
+          else
+            cp "$apk" "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"
+          fi
+          apksigner_jar=$(find "$ANDROID_HOME/build-tools" -name apksigner.jar -type f | sort -V | tail -1)
+          test -s "$apksigner_jar"
+          cp "$apksigner_jar" "$RUNNER_TEMP/apksigner.jar"
+          (cd "$RUNNER_TEMP" && sha256sum BowCobble-Android-ARM64-unsigned.apk > BowCobble-Android-ARM64-unsigned.apk.sha256 && sha256sum apksigner.jar > apksigner.jar.sha256 && ls -lh BowCobble-Android-ARM64-unsigned.apk* apksigner.jar*)
       - uses: actions/upload-artifact@v4
         with:
           name: BowCobble-Android-ARM64-unsigned
           path: ${{ runner.temp }}/BowCobble-Android-ARM64-unsigned.apk
           retention-days: 3
           if-no-files-found: error
+      - name: Publish temporary unsigned prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-unsigned-1.0.2 --yes --cleanup-tag 2>/dev/null || true
+          gh release create android-unsigned-1.0.2             "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk"             "$RUNNER_TEMP/BowCobble-Android-ARM64-unsigned.apk.sha256"             "$RUNNER_TEMP/apksigner.jar"             "$RUNNER_TEMP/apksigner.jar.sha256"             --title "Temporary unsigned Android 1.0.2 CI build (do not install)"             --notes "Unsigned release APK generated for local offline signing. Will be deleted immediately after signing."             --prerelease             --latest=false             --target "${{ github.sha }}"
